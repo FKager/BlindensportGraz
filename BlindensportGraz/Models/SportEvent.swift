@@ -196,6 +196,15 @@ nonisolated extension SportEvent {
 }
 
 extension SportEvent {
+    /// Plain events created before event types existed kept their type in
+    /// `sport` (see `typeName`). Moves it to `eventType` so editing shows it
+    /// in the type picker, not as a sport. Does nothing for other events.
+    func moveLegacyTypeOutOfSport() {
+        guard kind == "event", eventType.isEmpty, !sport.isEmpty else { return }
+        eventType = sport
+        sport = ""
+    }
+
     /// The event type to show: the stored one, else the default for the
     /// kind ("Training"/"Turnier"), else — for plain events created before
     /// event types existed — the type the old picker wrote into `sport`.

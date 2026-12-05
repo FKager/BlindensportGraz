@@ -11320,6 +11320,24 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-04T18:24:27.346Z"
+    },
+    {
+      "id": "bug-672",
+      "timestamp": "2026-12-05T22:20:00+01:00",
+      "error_message": "Review of event editing: empty title saved on leaving the screen; old events' type replaced by the first catalog type on edit; no duplicate warning when editing an event",
+      "file": "BlindensportGraz/Features/Events/EventDetailView.swift",
+      "root_cause": "Edits are bound live to the SportEvent and onDisappear saves without checks; EventTypePicker.onAppear fills an empty eventType (.event has no default), while legacy events keep their type in sport; EventDetailView lacked TrainingDetailView's collidesWithExistingEvent warning",
+      "fix": "onDisappear restores the title from before editing when it is empty; startEditing calls SportEvent.moveLegacyTypeOutOfSport(); inline duplicate warning via SportEvent.duplicate(excluding:); static missingInput(title:) + EventDetailEditingTests",
+      "tags": [
+        "swiftui",
+        "event",
+        "editing",
+        "legacy-data",
+        "duplicate"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-05T22:20:00+01:00"
     }
   ]
 }
