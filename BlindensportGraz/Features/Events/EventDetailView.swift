@@ -14,6 +14,28 @@ struct EventDetailView: View {
       // stays available to everyone — it's the viewer's own participation,
       // not event data.
       @State private var isEditing = false
+    /// What's missing before leaving edit mode (an empty title); shown
+    /// above "Fertig" and read out.
+    @State private var formMessage: String?
+    /// The title when editing began, put back if the screen is left with
+    /// the title cleared (only "Fertig" checks it).
+    @State private var titleBeforeEditing = ""
+
+    /// What's missing before leaving edit mode, in German; nil if nothing.
+    static func missingInput(title: String) -> String? {
+        if title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return String(localized: "Bitte gib einen Titel ein.")
+        }
+        return nil
+    }
+
+    // Same name + Sportart + Zeitpunkt rule as AddEventView. Edits are bound
+    // live, so like TrainingDetailView this warns instead of blocking.
+    private var collidesWithExistingEvent: Bool {
+        SportEvent.duplicate(title: event.title, sport: event.sport,
+                             startDate: event.startDate, excluding: event.id,
+                             in: modelContext) != nil
+    }
 
     // Who may leave read-only mode: admins and the club's root account.
     var canEdit: Bool {
@@ -58,31 +80,25 @@ struct EventDetailView: View {
             EventImagesSection(images: event.images, currentUser: currentUser, onAdd: addImage, onDelete: deleteImage)
                 .disabled(!isEditing)
 
-            Section(heading: "Details") {
-                if !event.typeName.isEmpty {
-                    LabeledContent("Art der Veranstaltung", value: event.typeName)
-                }
-                // Older plain events kept their type in `sport` (typeName
-                // shows it above), so a sport line only for typed events.
-                if !event.eventType.isEmpty, !event.sport.isEmpty {
-                    LabeledContent("Sportart", value: event.sport)
-                }
-                if !event.location.isEmpty {
-                    LabeledContent("Veranstaltungsort", value: event.location)
-                }
-                if !event.fullAddress.isEmpty {
-                    LabeledContent("Adresse", value: event.fullAddress)
-                }
-                if !isEditing {
-                    LabeledContent("Start", value: event.startDate.formatted(date: .long, time: .shortened))
-                    LabeledContent("Ende", value: event.endDate.formatted(date: .long, time: .shortened))
-                }
-              }
-
             if isEditing {
+                // Everything AddEventView asks for is editable here too, not
+                // only the dates (user request 2026-12-05).
+                if collidesWithExistingEvent {
+                    Section {
+                        Label("Ein anderer Eintrag hat bereits diesen Titel, diese Sportart und diesen Zeitpunkt. Bitte Titel oder Zeit ändern.", systemImage: "exclamationmark.triangle.fill")
+                            .font(.caption)
+                            .foregroundStyle(Theme.Palette.warning)
+                    }
+                }
+                Section(heading: "Event") {
+                    StackedField(label: "Titel", text: $event.title)
+                    EventTypePicker(selection: $event.eventType, behavior: .event)
+                    SportPicker(selection: $event.sport, allowsNone: true)
+                    StackedField(label: "Veranstaltungsort", text: $event.location)
+                }
+                EventAddressSection(event: event)
                 // Dates were read-only here, so a saved event could never be
-                // moved (user bug report 2026-12-02). Own section, like
-                // AddEventView's "Zeit".
+                // moved (user bug report 2026-12-02).
                 Section(heading: "Zeit") {
                     DatePicker("Start", selection: $event.startDate,
                                displayedComponents: [.date, .hourAndMinute])
@@ -93,13 +109,35 @@ struct EventDetailView: View {
                     // Keep the end on or after the start when the start moves later.
                     if event.endDate < newStart { event.endDate = newStart }
                 }
-            }
-
-            if !event.notes.isEmpty {
                 Section(heading: "Notizen") {
-                    Text(event.notes)
-                 }
-             }
+                    StackedField(label: "Notizen", text: $event.notes, axis: .vertical)
+                        .lineLimit(3...6)
+                }
+            } else {
+                Section(heading: "Details") {
+                    if !event.typeName.isEmpty {
+                        LabeledContent("Art der Veranstaltung", value: event.typeName)
+                    }
+                    // Older plain events kept their type in `sport` (typeName
+                    // shows it above), so a sport line only for typed events.
+                    if !event.eventType.isEmpty, !event.sport.isEmpty {
+                        LabeledContent("Sportart", value: event.sport)
+                    }
+                    if !event.location.isEmpty {
+                        LabeledContent("Veranstaltungsort", value: event.location)
+                    }
+                    if !event.fullAddress.isEmpty {
+                        LabeledContent("Adresse", value: event.fullAddress)
+                    }
+                    LabeledContent("Start", value: event.startDate.formatted(date: .long, time: .shortened))
+                    LabeledContent("Ende", value: event.endDate.formatted(date: .long, time: .shortened))
+                }
+                if !event.notes.isEmpty {
+                    Section(heading: "Notizen") {
+                        Text(event.notes)
+                    }
+                }
+            }
 
             if isEditing {
                 if !allUsers.isEmpty || !allMembers.isEmpty {
@@ -172,7 +210,8 @@ struct EventDetailView: View {
                   }
              }
             if isEditing {
-                FormActionButtons(primaryTitle: "Fertig", cancelTitle: nil, onPrimary: finishEditing)
+                FormActionButtons(primaryTitle: "Fertig", cancelTitle: nil, message: formMessage,
+                                  onPrimary: finishEditing)
             }
         }
         .navigationTitle(event.title)
@@ -180,12 +219,15 @@ struct EventDetailView: View {
             if canEdit {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(isEditing ? "Fertig" : "Bearbeiten") {
-                        if isEditing { finishEditing() } else { isEditing = true }
+                        if isEditing { finishEditing() } else { startEditing() }
                     }
                 }
             }
         }
         .onDisappear {
+            if isEditing, Self.missingInput(title: event.title) != nil {
+                event.title = titleBeforeEditing
+            }
             SportEventService.save(event, modelContext: modelContext)
         }
     }
@@ -200,8 +242,22 @@ struct EventDetailView: View {
         EventImageService.delete(image, modelContext: modelContext)
     }
 
+    private func startEditing() {
+        titleBeforeEditing = event.title
+        // Otherwise the type picker would replace an old event's type,
+        // still kept in `sport`, with the first catalog type.
+        event.moveLegacyTypeOutOfSport()
+        isEditing = true
+    }
+
     /// Saves and leaves edit mode (bar button and the large one in the form).
     private func finishEditing() {
+        if let missing = Self.missingInput(title: event.title) {
+            formMessage = missing
+            AccessibilityNotification.Announcement(missing).post()
+            return
+        }
+        formMessage = nil
         SportEventService.save(event, modelContext: modelContext)
         isEditing = false
     }
