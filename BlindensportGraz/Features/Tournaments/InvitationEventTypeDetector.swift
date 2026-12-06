@@ -38,7 +38,8 @@ nonisolated enum InvitationEventTypeDetector {
             .sorted { $0.name.count > $1.name.count }
         let tournament = tournamentResult(types: types)
 
-        if let match = candidates.first(where: { count(of: $0.name, in: title) > 0 }) {
+        if let match = candidates.first(where: { count(of: $0.name, in: title) > 0 })
+            ?? candidates.first(where: { endsCompound($0.name, in: title) }) {
             return Result(typeName: match.name, behavior: match.behavior)
         }
         if let tournament, tournamentWordCount(in: title) > 0 { return tournament }
@@ -63,6 +64,15 @@ nonisolated enum InvitationEventTypeDetector {
         guard let first = names.first else { return nil }
         let name = EventType.Behavior.tournament.defaultTypeName.flatMap { names.contains($0) ? $0 : nil } ?? first
         return Result(typeName: name, behavior: .tournament)
+    }
+
+    /// A longer type name at the end of a compound word in the title
+    /// ("Schilanglaufkurs" → "Langlaufkurs"). Short names don't count, so
+    /// "Kurs" doesn't match "Diskurs".
+    static func endsCompound(_ name: String, in title: String) -> Bool {
+        guard name.count >= 8 else { return false }
+        let escaped = NSRegularExpression.escapedPattern(for: fold(name))
+        return matches("\\p{L}" + escaped + "(?!\\p{L})", in: title) > 0
     }
 
     static func tournamentWordCount(in text: String) -> Int {

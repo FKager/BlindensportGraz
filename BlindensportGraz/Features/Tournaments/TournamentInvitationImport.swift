@@ -240,13 +240,13 @@ nonisolated enum TournamentInvitationImporter {
 
     @Generable
     fileprivate struct InvitationExtraction {
-        @Guide(description: "The tournament's name/title, without any 'Einladung zum/zur' prefix. Empty string if unclear.")
+        @Guide(description: "The event's title exactly as the document writes it — usually the heading under 'Einladung' or 'Ausschreibung' — without an 'Einladung zum/zur' or 'Ausschreibung' prefix. The event may be a tournament, a course, a camp or anything else: never call it a tournament unless the document does. Empty string if unclear.")
         var title: String
-        @Guide(description: "The sport, e.g. Torball, Goalball, Blindenfußball, Showdown. Empty string if not mentioned — never guess.")
+        @Guide(description: "The sport, e.g. Torball, Goalball, Blindenfußball, Showdown, Judo, Leichtathletik, Schwimmen, Ski (also Langlauf, Schilanglauf), Radfahren. 'Blindensport' is no sport. Empty string if not mentioned — never guess.")
         var sport: String
-        @Guide(description: "Venue/hall name, e.g. 'Sporthalle Eggenberg'. Empty string if not mentioned.")
+        @Guide(description: "Venue/hall or place name, e.g. 'Sporthalle Eggenberg' or what follows 'Ort:'. Empty string if not mentioned.")
         var location: String
-        @Guide(description: "Street and house number of the venue's postal address. Empty string if not mentioned.")
+        @Guide(description: "Street and house number of the venue's (or the lodging's) postal address, without postcode and city. Not the address registrations are sent to. Empty string if not mentioned.")
         var street: String
         @Guide(description: "Postal code of the venue's postal address. Empty string if not mentioned.")
         var zip: String
@@ -254,9 +254,9 @@ nonisolated enum TournamentInvitationImporter {
         var city: String
         @Guide(description: "Country of the venue's postal address. Empty string if not mentioned — never guess.")
         var country: String
-        @Guide(description: "Start of the tournament, ISO 8601 YYYY-MM-DD: the arrival day (Anreise/Ankunft) if the invitation names one, otherwise the first playing day. NOT the registration deadline (Anmeldeschluss, Meldeschluss, Nennschluss), payment deadline, hotel booking date or the date the letter was written. Empty string if not mentioned.")
+        @Guide(description: "Start of the event, ISO 8601 YYYY-MM-DD: the arrival day (Anreise/Ankunft) if the invitation names one, otherwise the first playing day. NOT the registration deadline (Anmeldeschluss, Meldeschluss, Nennschluss), payment deadline, hotel booking date or the date the letter was written. Empty string if not mentioned.")
         var startDate: String
-        @Guide(description: "Last day on which the tournament is played, ISO 8601 YYYY-MM-DD — same as the first playing day for a single-day tournament. NOT the departure day, deadlines or the letter date. Empty string if not mentioned.")
+        @Guide(description: "Last day of the event (last playing or course day), ISO 8601 YYYY-MM-DD — same as the first day for a single-day event. NOT deadlines or the letter date. Empty string if not mentioned.")
         var endDate: String
         @Guide(description: "Maximum number of participating teams, only if explicitly stated in the text, otherwise 0.")
         var maxTeams: Int
@@ -265,26 +265,37 @@ nonisolated enum TournamentInvitationImporter {
     private static func appleIntelligenceDraft(fromText text: String) async -> TournamentDraft? {
         guard SystemLanguageModel.default.availability == .available else { return nil }
         let session = LanguageModelSession(instructions: """
-            Extrahiere Turnier-Informationen aus dieser Einladung für ein Blindensport-Turnier. \
-            Antworte nur mit den angeforderten Feldern. Erfinde keine Angaben, die im Text nicht \
-            vorkommen — lasse ein Feld leer (bzw. bei maxTeams 0), wenn es unklar ist. \
-            Einladungen enthalten oft mehrere Daten: Datum des Schreibens, Anmeldeschluss, \
-            Zahlungsfrist, Anreise. startDate ist der Anreisetag, falls einer genannt ist, sonst der \
-            erste Spieltag; endDate ist der letzte Spieltag.
+            Extrahiere die Angaben zu einer Veranstaltung aus dieser Einladung oder Ausschreibung \
+            eines Blindensport-Vereins. Es kann ein Turnier sein, aber auch ein Kurs, ein Lager oder \
+            eine andere Veranstaltung. Antworte nur mit den angeforderten Feldern. Erfinde keine \
+            Angaben, die im Text nicht vorkommen — lasse ein Feld leer (bzw. bei maxTeams 0), wenn \
+            es unklar ist. Den Titel übernimm wörtlich aus dem Text. Einladungen enthalten oft mehrere \
+            Daten: Datum des Schreibens, Anmeldeschluss, Meldeschluss, Zahlungsfrist, Anreise. \
+            startDate ist der Anreisetag oder Beginn, endDate der letzte Tag der Veranstaltung.
             """)
         do {
             let response = try await session.respond(to: text, generating: InvitationExtraction.self)
             let content = response.content
             var draft = TournamentDraft()
-            if !content.title.isEmpty { draft.title = content.title }
-            if !content.sport.isEmpty {
-                draft.sport = Sport.normalize(content.sport).rawValue
+            // The model makes up titles and sports ("Blindensport-Turnier"
+            // for a Langlaufkurs): both are checked against the text.
+            draft.title = InvitationFieldHints.checkedTitle(content.title, text: text)
+            if let sport = InvitationFieldHints.checkedSport(content.sport, title: draft.title, text: text) {
+                draft.sport = sport
                 draft.sportFound = true
             }
-            if !content.location.isEmpty { draft.location = content.location }
-            draft.street = content.street
-            draft.zip = content.zip
-            draft.city = content.city
+            draft.location = content.location.isEmpty ? (InvitationFieldHints.location(in: text) ?? "") : content.location
+            if let venue = InvitationFieldHints.venueAddress(in: text) {
+                // A labelled venue/lodging line beats the model, which mixes
+                // up lodging names, postcodes and the registration address.
+                draft.street = venue.street
+                draft.zip = venue.zip
+                draft.city = venue.city
+            } else {
+                draft.street = InvitationFieldHints.cleanedStreet(content.street, zip: content.zip)
+                draft.zip = content.zip
+                draft.city = content.city
+            }
             if !content.country.isEmpty { draft.country = content.country }
 
             let formatter = ISO8601DateFormatter()
@@ -301,6 +312,7 @@ nonisolated enum TournamentInvitationImporter {
                 draft.datesFound = false
             }
             if content.maxTeams > 0 { draft.maxTeams = content.maxTeams }
+            draft.notes = InvitationFieldHints.notes(in: text)
             return draft
         } catch {
             return nil
@@ -309,28 +321,16 @@ nonisolated enum TournamentInvitationImporter {
 
     // MARK: Deterministic fallback
 
-    private static func heuristicDraft(fromText text: String) -> TournamentDraft {
+    static func heuristicDraft(fromText text: String) -> TournamentDraft {
         var draft = TournamentDraft()
 
-        let lines = text
-            .components(separatedBy: .newlines)
-            .map { $0.trimmingCharacters(in: .whitespaces) }
-            .filter { !$0.isEmpty }
-
-        if let invitationLine = lines.first(where: { $0.range(of: "einladung", options: .caseInsensitive) != nil }) {
-            draft.title = title(fromInvitationLine: invitationLine)
-        } else if let tournamentLine = lines.first(where: { $0.range(of: "turnier", options: .caseInsensitive) != nil }) {
-            draft.title = tournamentLine
-        } else if let first = lines.first {
-            draft.title = first
-        }
-
-        if let matchedSport = Sport.knownRawValues.first(where: {
-            text.range(of: $0, options: [.caseInsensitive, .diacriticInsensitive]) != nil
-        }) {
-            draft.sport = matchedSport
+        draft.title = InvitationFieldHints.title(in: text)
+        if let sport = InvitationFieldHints.sport(title: draft.title, text: text) {
+            draft.sport = sport
             draft.sportFound = true
         }
+        draft.location = InvitationFieldHints.location(in: text) ?? ""
+        draft.notes = InvitationFieldHints.notes(in: text)
 
         // Tournament dates: scored by context, not simply earliest/latest —
         // invitations also carry deadlines, the letter date and arrival dates.
@@ -341,14 +341,21 @@ nonisolated enum TournamentInvitationImporter {
             draft.datesFound = false
         }
 
-        // Venue address via NSDataDetector — deterministic, no network,
-        // available on every iOS version (unlike the AI path above).
-        if let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.address.rawValue) {
-            let range = NSRange(text.startIndex..., in: text)
-            detector.enumerateMatches(in: text, range: range) { match, _, _ in
+        // Venue address: a labelled venue/lodging line first, else
+        // NSDataDetector over the text without the registration address.
+        if let venue = InvitationFieldHints.venueAddress(in: text) {
+            draft.street = venue.street
+            draft.zip = venue.zip
+            draft.city = venue.city
+        } else if let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.address.rawValue) {
+            let venueText = InvitationFieldHints.withoutRegistrationAddresses(text)
+            let range = NSRange(venueText.startIndex..., in: venueText)
+            detector.enumerateMatches(in: venueText, range: range) { match, _, _ in
                 guard let match else { return }
                 if let components = match.addressComponents {
-                    if let street = components[.street], draft.street.isEmpty { draft.street = street }
+                    if let street = components[.street], draft.street.isEmpty {
+                        draft.street = InvitationFieldHints.cleanedStreet(street, zip: components[.zip] ?? "")
+                    }
                     if let city = components[.city], draft.city.isEmpty { draft.city = city }
                     if let zip = components[.zip], draft.zip.isEmpty { draft.zip = zip }
                     if let country = components[.country], draft.country.isEmpty { draft.country = country }
@@ -380,16 +387,5 @@ nonisolated enum TournamentInvitationImporter {
         // Model gave the first playing day but the text names an arrival day.
         let arrival = InvitationDateSelector.arrivalDate(in: text, before: start, now: now, calendar: calendar)
         return (arrival ?? start, end)
-    }
-
-    private static func title(fromInvitationLine line: String) -> String {
-        var result = line
-        for prefix in ["Einladung zum ", "Einladung zur ", "Einladung: ", "Einladung "] {
-            if let range = result.range(of: prefix, options: [.caseInsensitive]) {
-                result.removeSubrange(result.startIndex..<range.upperBound)
-                break
-            }
-        }
-        return result.trimmingCharacters(in: .whitespaces)
     }
 }

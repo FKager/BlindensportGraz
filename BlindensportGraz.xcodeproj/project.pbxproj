@@ -37,6 +37,7 @@
 		163E941C0AD9F6A67F28AB2A /* AccessClaimsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAE72C6CC4B13D526606A490 /* AccessClaimsTests.swift */; };
 		16923F4D8C41EBEE02A7FB8E /* AttendanceTrendsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B5B1078023AB6B998F63270 /* AttendanceTrendsTests.swift */; };
 		16BDB8EFB5C6AE811E207A9B /* AddNewEventMemberView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54A2B15202DA8F1C7E63B829 /* AddNewEventMemberView.swift */; };
+		16C5C641B9A2B09FD5E13690 /* InvitationFieldHintsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27F97C62D43661CA8477329D /* InvitationFieldHintsTests.swift */; };
 		181A2D0D13C26044F1BA7565 /* GVSCApplicationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22F8F25F7F2FB67FE353E669 /* GVSCApplicationView.swift */; };
 		18DCCEED3F16DE09C0E30F48 /* BindingIsPresentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB65C9815D5C3371174E677A /* BindingIsPresentTests.swift */; };
 		18FE73E8F3A1F7B9ADE998E4 /* TrainingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A41BE9D9BCD2DFE24320716F /* TrainingTests.swift */; };
@@ -118,6 +119,7 @@
 		5091E3DA026B845A40B17A58 /* TrainingsfrequenzlisteFixtureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6A8DD1D469D2406361CF414 /* TrainingsfrequenzlisteFixtureTests.swift */; };
 		50E8EFAF484C8FA5BB57E807 /* AccessibilityAuditUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7E70A291915EC56ECD0DFCF /* AccessibilityAuditUITests.swift */; };
 		519089C7CAF0AA92E2159B58 /* RedeemActivationCodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43B753CA641AE4978495DE55 /* RedeemActivationCodeView.swift */; };
+		54A7CAEB41B9F4A657AB997A /* InvitationFieldHints.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DBE9E978448F54879DCBF4D /* InvitationFieldHints.swift */; };
 		54B96DAE782D6F2441003EB8 /* AddBudgetEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08FB88F61BE53F87D1330FB9 /* AddBudgetEntryView.swift */; };
 		574DDEA95A9E353B1A1483CD /* ExpenseReceipt.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5ADD378FB31F74853840619 /* ExpenseReceipt.swift */; };
 		57779EF10DAB9A4DB166143C /* TournamentDocumentsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6145424A42BDBBDB6CCC4A46 /* TournamentDocumentsSection.swift */; };
@@ -446,6 +448,7 @@
 		268FF22649C7065870A7870A /* FullBackupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullBackupView.swift; sourceTree = "<group>"; };
 		269A5FB5BEA5BD989F15047F /* RoleAssignment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoleAssignment.swift; sourceTree = "<group>"; };
 		27C8820236CCFA2FEADCE405 /* AttendanceTrends.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttendanceTrends.swift; sourceTree = "<group>"; };
+		27F97C62D43661CA8477329D /* InvitationFieldHintsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvitationFieldHintsTests.swift; sourceTree = "<group>"; };
 		29082D64D9DCAF98B4EFDE54 /* TrainingRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingRow.swift; sourceTree = "<group>"; };
 		2A5FB5B7037057907DA0D6A2 /* BudgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BudgetView.swift; sourceTree = "<group>"; };
 		2B5B1078023AB6B998F63270 /* AttendanceTrendsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttendanceTrendsTests.swift; sourceTree = "<group>"; };
@@ -514,6 +517,7 @@
 		5B5DA86D4F875860FD8B0988 /* VereinView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VereinView.swift; sourceTree = "<group>"; };
 		5CE38EE9C0F96C932B8046AF /* UserRolePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserRolePicker.swift; sourceTree = "<group>"; };
 		5D060E724C81E55195BD2EF1 /* EditScreensAccessibilityAuditUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditScreensAccessibilityAuditUITests.swift; sourceTree = "<group>"; };
+		5DBE9E978448F54879DCBF4D /* InvitationFieldHints.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvitationFieldHints.swift; sourceTree = "<group>"; };
 		5FED621770F786B3D6A5F41E /* TeamImportExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamImportExport.swift; sourceTree = "<group>"; };
 		6085BB63FC6189A9E83001C6 /* SupabaseRoleService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseRoleService.swift; sourceTree = "<group>"; };
 		60A84629DC455EBA46F4FBB4 /* AppShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppShortcuts.swift; sourceTree = "<group>"; };
@@ -926,6 +930,7 @@
 				46E97994BE62CC13DEF60BAA /* InheritanceQueryTests.swift */,
 				0C5ACBB5E66920ADA625D5EA /* InvitationDateSelectorTests.swift */,
 				D02C553D5B6ECFC59D788709 /* InvitationEventTypeDetectorTests.swift */,
+				27F97C62D43661CA8477329D /* InvitationFieldHintsTests.swift */,
 				3B86E0A6A17784555A60960C /* KostZCalculationTests.swift */,
 				BAAC631C96EDBEFD2508FEA0 /* KostZFixtureTests.swift */,
 				F4FD01BA581B183416312D98 /* LegacyFileCleanupTests.swift */,
@@ -1158,6 +1163,7 @@
 				CF839C4DB88DA9C0C53E04F0 /* AddTournamentView.swift */,
 				D185BC877955DE57F6351CE0 /* InvitationDateSelector.swift */,
 				653E14E39B5610371DA0BE91 /* InvitationEventTypeDetector.swift */,
+				5DBE9E978448F54879DCBF4D /* InvitationFieldHints.swift */,
 				8942A10F2965E8E7A367AFC1 /* TournamentDetailView.swift */,
 				6145424A42BDBBDB6CCC4A46 /* TournamentDocumentsSection.swift */,
 				A89A0B9F84A201375D9BB122 /* TournamentFieldsSections.swift */,
@@ -1717,6 +1723,7 @@
 				37F1DF95D4CB60E898F71617 /* ImageProcessing.swift in Sources */,
 				E74871C65F0EF30E18FC1ECA /* InvitationDateSelector.swift in Sources */,
 				B46ADF1131993897E629D467 /* InvitationEventTypeDetector.swift in Sources */,
+				54A7CAEB41B9F4A657AB997A /* InvitationFieldHints.swift in Sources */,
 				2C77F02D41FDC1264BE91725 /* KostZCalculation.swift in Sources */,
 				A373E4708F32F5C037B74BD5 /* KostZCalculationView.swift in Sources */,
 				1632DD2FB7620B7686DD8099 /* KostZExport.swift in Sources */,
@@ -1915,6 +1922,7 @@
 				60A1D7FA23E0AF252C26E319 /* InheritanceQueryTests.swift in Sources */,
 				0242933BCCA41C5743DD3DDB /* InvitationDateSelectorTests.swift in Sources */,
 				E770E035EAD1E8A588ADF61C /* InvitationEventTypeDetectorTests.swift in Sources */,
+				16C5C641B9A2B09FD5E13690 /* InvitationFieldHintsTests.swift in Sources */,
 				161414FD464886E634A87139 /* KostZCalculationTests.swift in Sources */,
 				9E56A296DDFB16388F567946 /* KostZFixtureTests.swift in Sources */,
 				3380C6B95434CF3EC92F424A /* LegacyFileCleanupTests.swift in Sources */,
