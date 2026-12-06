@@ -11356,6 +11356,24 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-06T10:00:00+01:00"
+    },
+    {
+      "id": "bug-674",
+      "timestamp": "2026-12-06T06:10:00+01:00",
+      "error_message": "User: Langlaufkurs invitation (.docx) imported only partly right: title 'Blindensport-Turnier', sport 'Blindensport', type Turnier, address wrong, no notes",
+      "file": "BlindensportGraz/Features/Tournaments/TournamentInvitationImport.swift",
+      "root_cause": "Apple Intelligence prompt/guides were tournament-only so the model invented a tournament title and sport; its answers were not checked against the text; heuristic took the first line ('AUSSCHREIBUNG') as title, ignored 'Ort:' and took the registration address via NSDataDetector; notes never filled",
+      "fix": "Generic event prompt; InvitationFieldHints: title after lone Ausschreibung/Einladung heading, checkedTitle/checkedSport against the text, sport words incl. Langlauf/Schi (not Schiedsrichter), 'Ort:' location, venue address from labelled Quartier/Austragungsort lines, registration address excluded, notes from labelled lines; detector matches long type names at the end of compound titles",
+      "tags": [
+        "invitation",
+        "import",
+        "apple-intelligence",
+        "heuristic",
+        "event-type"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-06T06:10:00+01:00"
     }
   ]
 }
