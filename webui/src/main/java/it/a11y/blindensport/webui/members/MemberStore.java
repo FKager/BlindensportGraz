@@ -147,9 +147,10 @@ public final class MemberStore {
 
     /**
      * Removes the entry through delete_member, the only way to do it: the
-     * caller must be root, the entry marked {@link MemberStatus#DELETE}, and
-     * {@code confirmName} its full name. Contacts cascade; the RPC removes
-     * the protected row and the team entries, with attendance and PRAE amounts.
+     * caller must be root and {@code confirmName} its full name; refused
+     * while the entry is in a team (20261206000001). Contacts cascade; the
+     * RPC removes the protected row. The web UI still offers it only for
+     * entries marked {@link MemberStatus#DELETE}.
      */
     public void delete(String id, String confirmName) {
         String key = key(id).orElseThrow(() -> new IllegalArgumentException("Member id '" + id + "' is not a UUID."));

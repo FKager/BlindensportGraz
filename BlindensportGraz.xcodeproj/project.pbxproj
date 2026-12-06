@@ -76,7 +76,9 @@
 		2AE7B9B19F3723BAF71EC557 /* LegacyFileCleanup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 827597843FB45B25C9430668 /* LegacyFileCleanup.swift */; };
 		2BB689553AA8F71E27FF0487 /* SportIcons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F85E03960AC18D4A5FADBA7 /* SportIcons.swift */; };
 		2C0C9ED245340D832EB2A564 /* SportEventService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 531706407419E838C6AA27F8 /* SportEventService.swift */; };
+		2C319672DBF7AB8862818185 /* MemberDeletionModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40A3C4806EC837F176AC27EE /* MemberDeletionModifier.swift */; };
 		2C77F02D41FDC1264BE91725 /* KostZCalculation.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF741F1AABC50CC8869AC2C7 /* KostZCalculation.swift */; };
+		2E5288BB14487D1FB53FF780 /* MemberDeletionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4BC309E279E111A26539691 /* MemberDeletionTests.swift */; };
 		2E9AC03B0E41F697477816DE /* PraeFixtureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47AE358292323E4A91A23FFC /* PraeFixtureTests.swift */; };
 		2EA009971BE7E8D094763A84 /* RecordPushQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 834242B173C342755481A4B6 /* RecordPushQueue.swift */; };
 		2ED2E6843B8C32255D8FD7AE /* SupabaseSyncUploadTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF4CD152211ACA77848456EB /* SupabaseSyncUploadTests.swift */; };
@@ -483,6 +485,7 @@
 		3DCF6D71435E436A31FDE016 /* BlindensportGrazShareExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = BlindensportGrazShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		3E908F864CC225DA87D3F08A /* ProfilePhotoSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilePhotoSection.swift; sourceTree = "<group>"; };
 		401DEC882A1342C320FDC3D3 /* TrainingFavoriteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingFavoriteTests.swift; sourceTree = "<group>"; };
+		40A3C4806EC837F176AC27EE /* MemberDeletionModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemberDeletionModifier.swift; sourceTree = "<group>"; };
 		40ED961E50B7D71B628C1F97 /* kostz.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = kostz.json; sourceTree = "<group>"; };
 		419EDFA15F291E31EDCEA740 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		422A033FF7F782C561B72DA4 /* EditBudgetEntryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditBudgetEntryView.swift; sourceTree = "<group>"; };
@@ -729,6 +732,7 @@
 		F2441D549FF70392CCDA8F5C /* RoleChangeLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoleChangeLog.swift; sourceTree = "<group>"; };
 		F3038940BF292B84D777EB7F /* MemberDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemberDetailView.swift; sourceTree = "<group>"; };
 		F37F65D2EE769602215E4E63 /* Attendance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Attendance.swift; sourceTree = "<group>"; };
+		F4BC309E279E111A26539691 /* MemberDeletionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemberDeletionTests.swift; sourceTree = "<group>"; };
 		F4FD01BA581B183416312D98 /* LegacyFileCleanupTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyFileCleanupTests.swift; sourceTree = "<group>"; };
 		F535042C502CBFB57D6FB49B /* CardModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardModifier.swift; sourceTree = "<group>"; };
 		F57B0C4E6AC400E947FFB240 /* ThumbnailTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThumbnailTests.swift; sourceTree = "<group>"; };
@@ -842,6 +846,7 @@
 				8C6156FFEC4B50820A3E57B2 /* MemberChangeRequestDetailView.swift */,
 				1937F48132A2E153DF65822D /* MemberChangeRequestsView.swift */,
 				E5C6F490934BE37F283CE67E /* MemberContact.swift */,
+				40A3C4806EC837F176AC27EE /* MemberDeletionModifier.swift */,
 				F3038940BF292B84D777EB7F /* MemberDetailView.swift */,
 				8438DD84B10BB0F0F9C99A25 /* MemberImportExport.swift */,
 				AB15E3D18C85C78B25FC2AB6 /* MemberListView.swift */,
@@ -936,6 +941,7 @@
 				F4FD01BA581B183416312D98 /* LegacyFileCleanupTests.swift */,
 				1A7E0D8CC516BF32B06DEC40 /* MemberChangeRequestTests.swift */,
 				8304801C77420F3E52DBE356 /* MemberCreationTests.swift */,
+				F4BC309E279E111A26539691 /* MemberDeletionTests.swift */,
 				D338EFF67001DA0AFB208CF3 /* MemberImportExportTests.swift */,
 				7B5AD6FC72AFA40C52705EDD /* MemberListSectionsTests.swift */,
 				FD1B40457372FFF65FECE717 /* MemberMembershipRequestTests.swift */,
@@ -1738,6 +1744,7 @@
 				8B7AD37F95C38466799092B6 /* MemberChangeRequestService.swift in Sources */,
 				69FC518906C4FC90A1B9A01D /* MemberChangeRequestsView.swift in Sources */,
 				7EDF3A34673B14E181888774 /* MemberContact.swift in Sources */,
+				2C319672DBF7AB8862818185 /* MemberDeletionModifier.swift in Sources */,
 				BF4898D2C12354648CCBE014 /* MemberDetailView.swift in Sources */,
 				3434FCF7BD8E02067FAE65F4 /* MemberImportExport.swift in Sources */,
 				EF041BE3E37AB25A3D66175B /* MemberListView.swift in Sources */,
@@ -1928,6 +1935,7 @@
 				3380C6B95434CF3EC92F424A /* LegacyFileCleanupTests.swift in Sources */,
 				A85DC44FC35FCC968B4C0998 /* MemberChangeRequestTests.swift in Sources */,
 				B2D4FE85E05DC10A0DD06390 /* MemberCreationTests.swift in Sources */,
+				2E5288BB14487D1FB53FF780 /* MemberDeletionTests.swift in Sources */,
 				4E13B12C366BB2656C4E5476 /* MemberImportExportTests.swift in Sources */,
 				29E3075C16CD9B6CA0A9386C /* MemberListSectionsTests.swift in Sources */,
 				3AB146C9AA3E2B0778438108 /* MemberMembershipRequestTests.swift in Sources */,

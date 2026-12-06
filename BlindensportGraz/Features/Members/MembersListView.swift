@@ -22,11 +22,8 @@ struct MembersListView: View {
     private var members: [Member]
     @Query private var users: [User]
     @State private var showAdd = false
-    // Root only, on an entry marked for deletion: the swipe action fills
-    // this, and typing the full name in the alert commits it.
+    // Root only: the swipe action fills this, `memberDeletion` asks.
     @State private var pendingDeletion: Member?
-    @State private var confirmName = ""
-    @State private var deletionError: String?
     // Eagerly (re)generated whenever the roster changes, mirroring the
     // ShareLink pattern established for TeilnehmerlisteExport (see
     // MemberListView/cerebrum.md) — this user relies on VoiceOver, and a
@@ -43,12 +40,6 @@ struct MembersListView: View {
 
     // Extracted from `body` so the modifier chain on `List` stays short
     // enough for the type-checker (it timed out with these inline).
-    private var deletionDialogShown: Binding<Bool> {
-        Binding(isPresent: $pendingDeletion)
-    }
-    private var deletionErrorShown: Binding<Bool> {
-        Binding(isPresent: $deletionError)
-    }
     private var importAlertShown: Binding<Bool> {
         Binding(isPresent: $importResultMessage)
     }
@@ -66,9 +57,8 @@ struct MembersListView: View {
                         MemberRow(member: member, isLinked: hasMatchingAccount(member))
                     }
                     .swipeActions {
-                        if currentUser.isRoot && member.status == MemberStatus.delete.rawValue {
+                        if canDelete {
                             Button("Löschen", role: .destructive) {
-                                confirmName = ""
                                 pendingDeletion = member
                             }
                         }
@@ -97,18 +87,7 @@ struct MembersListView: View {
         .sheet(isPresented: $showAdd) {
             AddMemberView()
         }
-        .alert("Mitglied endgültig löschen?", isPresented: deletionDialogShown, presenting: pendingDeletion) { member in
-            TextField("Vor- und Nachname", text: $confirmName)
-            Button("Endgültig löschen", role: .destructive) { delete(member, typedName: confirmName) }
-            Button("Abbrechen", role: .cancel) {}
-        } message: { member in
-            Text("Zur Bestätigung „\(member.fullName)“ eingeben. Der Eintrag wird aus der Vereinskartei entfernt, mit Team-Zuordnungen, Anwesenheiten und PRAE-Beträgen. Das kann nicht rückgängig gemacht werden.")
-        }
-        .alert("Löschen nicht möglich", isPresented: deletionErrorShown) {
-            Button("OK") { deletionError = nil }
-        } message: {
-            Text(deletionError ?? "")
-        }
+        .memberDeletion($pendingDeletion)
         .task(id: members.map(\.id)) {
             exportFile = ExportShareButton.prepare("Members") { try MemberImportExport.exportFile(members: members) }
         }
@@ -148,13 +127,8 @@ struct MembersListView: View {
         users.contains { Member.matches(email: $0.email, firstName: $0.firstName, lastName: $0.lastName, in: [member]) }
     }
 
-    private func delete(_ member: Member, typedName: String) {
-        Task {
-            do {
-                try await MemberService.delete(member, confirmName: typedName, modelContext: modelContext)
-            } catch {
-                deletionError = "Der Name muss genau stimmen, und du brauchst eine Internetverbindung."
-            }
-        }
+    /// Deleting entries is root's (roles.assign), like on the server.
+    private var canDelete: Bool {
+        AuthContext.current?.can(.rolesAssign) ?? currentUser.isRoot
     }
 }

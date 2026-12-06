@@ -1,5 +1,6 @@
 -- Run with: supabase test db
--- Member status and root-only deletion (20261107000001_member_status).
+-- Member status and root-only deletion (20261107000001_member_status,
+-- 20261206000001_delete_member_direct: no status needed, refused while in a team).
 begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
@@ -70,8 +71,9 @@ select is((select count(*)::int from public.members where id = 'f1000000-0000-00
 update public.members set status = 'active' where id = 'f1000000-0000-0000-0000-000000000001';
 select throws_ok(
   $$select public.delete_member('f1000000-0000-0000-0000-000000000001', 'Anna Muster')$$,
-  '42501', 'member is not marked for deletion', 'an active entry cannot be deleted');
-update public.members set status = 'delete' where id = 'f1000000-0000-0000-0000-000000000001';
+  '42501', 'member is still in a team', 'refused while in a team, whatever the status');
+select is((select count(*)::int from public.attendances where id = 'f5000000-0000-0000-0000-000000000001'),
+          1, 'attendance and PRAE stay while refused');
 select throws_ok(
   $$select public.delete_member('f1000000-0000-0000-0000-000000000001', 'Anna Mustermann')$$,
   '42501', 'confirmation does not match the member name', 'wrong name refused');
@@ -81,9 +83,11 @@ select throws_ok(
 select throws_ok(
   $$select public.delete_member('f1000000-0000-0000-0000-00000000000f', 'Anna Muster')$$,
   'P0002', 'unknown member', 'unknown id refused');
+-- Out of the team (attendance goes with the team entry), then it can go.
+delete from public.team_memberships where id = 'f3000000-0000-0000-0000-000000000001';
 select lives_ok(
   $$select public.delete_member('f1000000-0000-0000-0000-000000000001', '  anna   MUSTER ')$$,
-  'root deletes with the name, spacing and case forgiven');
+  'root deletes an active entry directly, name spacing and case forgiven');
 
 reset role;
 select is((select count(*)::int from public.members where id = 'f1000000-0000-0000-0000-000000000001'),
@@ -91,10 +95,8 @@ select is((select count(*)::int from public.members where id = 'f1000000-0000-00
 select is((select count(*)::int from public.member_private where member_id = 'f1000000-0000-0000-0000-000000000001'),
           0, 'protected row gone too');
 
-select is((select count(*)::int from public.team_memberships where id = 'f3000000-0000-0000-0000-000000000001'),
-          0, 'no nameless team entry stays behind');
-select is((select count(*)::int from public.attendances where id = 'f5000000-0000-0000-0000-000000000001'),
-          0, 'attendance and PRAE go with it');
+select is((select count(*)::int from public.team_memberships where member_id = 'f1000000-0000-0000-0000-000000000001'),
+          0, 'no team entry left');
 
 select * from finish();
 rollback;
