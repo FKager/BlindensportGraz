@@ -198,7 +198,7 @@ public final class Bsg implements Callable<Integer> {
     // ----------------------------------------------------------------- members
 
     @Command(name = "members", mixinStandardHelpOptions = true, description = "Mitglieder der Vereinskartei.",
-            subcommands = {Members.ListMembers.class, Members.Import.class})
+            subcommands = {Members.ListMembers.class, Members.Add.class, Members.Import.class})
     static final class Members implements Callable<Integer> {
         @ParentCommand
         Bsg bsg;
@@ -280,6 +280,115 @@ public final class Bsg implements Callable<Integer> {
                     parts.add("Tel. " + phone);
                 }
                 return String.join(", ", parts);
+            }
+        }
+
+        @Command(name = "add", mixinStandardHelpOptions = true, description = {
+                "Legt ein neues Mitglied an. Nur Vor- und Nachname sind Pflicht.",
+                "Mitgliedsnummer und Sport-ID gibt es nur für Mitglieder des Grazer VSC (--gvsc)."})
+        static final class Add implements Callable<Integer> {
+            @ParentCommand
+            Members members;
+
+            @Parameters(index = "0", paramLabel = "VORNAME", description = "Vorname.")
+            String firstName;
+
+            @Parameters(index = "1", paramLabel = "NACHNAME", description = "Nachname.")
+            String lastName;
+
+            @Option(names = "--email", paramLabel = "ADRESSE", description = "E-Mail-Adresse.")
+            String email;
+
+            @Option(names = "--phone", paramLabel = "NUMMER", description = "Telefonnummer.")
+            String phone;
+
+            @Option(names = "--street", paramLabel = "STRASSE", description = "Straße und Hausnummer.")
+            String street;
+
+            @Option(names = "--zip", paramLabel = "PLZ", description = "Postleitzahl.")
+            String zip;
+
+            @Option(names = "--city", paramLabel = "ORT", description = "Ort.")
+            String city;
+
+            @Option(names = "--country", paramLabel = "LAND", description = "Land.")
+            String country;
+
+            @Option(names = "--title", paramLabel = "TITEL", description = "Akademischer Titel.")
+            String title;
+
+            @Option(names = "--gender", paramLabel = "G", description = "f (weiblich) oder m (männlich).")
+            String gender;
+
+            @Option(names = "--function", paramLabel = "FUNKTION", description = "Standardfunktion: player, coach oder assistant.")
+            String function;
+
+            @Option(names = "--notes", paramLabel = "TEXT", description = "Notizen; keine Gesundheitsdaten oder andere geschützte Daten.")
+            String notes;
+
+            @Option(names = "--gvsc", description = "Mitglied des Grazer VSC.")
+            boolean gvsc;
+
+            @Option(names = "--member-number", paramLabel = "NR", description = "Mitgliedsnummer (nur mit --gvsc).")
+            String memberNumber;
+
+            @Option(names = "--sport-id", paramLabel = "ID", description = "Sport-ID von Sport Austria, z. B. St-0046 (nur mit --gvsc).")
+            String sportId;
+
+            @Override
+            public Integer call() {
+                Bsg bsg = members.bsg;
+                if (firstName.isBlank() || lastName.isBlank()) {
+                    throw new Config.Problem("Vor- und Nachname dürfen nicht leer sein.");
+                }
+                if (gender != null && !List.of("f", "m").contains(gender)) {
+                    throw new Config.Problem("Unbekanntes Geschlecht \"" + gender + "\": f oder m.");
+                }
+                if (function != null && !List.of("player", "coach", "assistant").contains(function)) {
+                    throw new Config.Problem("Unbekannte Funktion \"" + function + "\": player, coach oder assistant.");
+                }
+                if (!gvsc && (memberNumber != null || sportId != null)) {
+                    throw new Config.Problem("Mitgliedsnummer und Sport-ID gibt es nur mit --gvsc (Mitglied des Grazer VSC).");
+                }
+                Map<String, Object> body = new java.util.LinkedHashMap<>();
+                body.put("firstName", firstName.trim());
+                body.put("lastName", lastName.trim());
+                put(body, "email", email);
+                put(body, "phone", phone);
+                put(body, "street", street);
+                put(body, "zip", zip);
+                put(body, "city", city);
+                put(body, "country", country);
+                put(body, "title", title);
+                put(body, "gender", gender);
+                put(body, "defaultFunction", function);
+                put(body, "notes", notes);
+                put(body, "memberNumber", memberNumber);
+                put(body, "sportId", sportId);
+                body.put("memberOfGVSC", gvsc);
+                String json;
+                try {
+                    json = Api.json().writeValueAsString(body);
+                } catch (IOException e) {
+                    throw new IllegalStateException(e);
+                }
+                JsonNode created = bsg.api().post("/api/members", json);
+                if (bsg.json) {
+                    var copy = created.deepCopy();
+                    if (copy instanceof com.fasterxml.jackson.databind.node.ObjectNode object) {
+                        object.remove(PROTECTED);
+                    }
+                    bsg.printJson(copy);
+                    return 0;
+                }
+                bsg.out().println("Angelegt: " + ListMembers.describe(created));
+                return 0;
+            }
+
+            private static void put(Map<String, Object> body, String key, String value) {
+                if (value != null && !value.isBlank()) {
+                    body.put(key, value.trim());
+                }
             }
         }
 

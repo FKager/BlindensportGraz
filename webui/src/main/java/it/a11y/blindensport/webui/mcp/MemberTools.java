@@ -87,7 +87,9 @@ public class MemberTools {
         });
     }
 
-    @Tool(description = "Create a club member with status 'new'. Check list_members first so nobody is added twice. "
+    @Tool(description = "Create a club member with status 'new'. Only first and last name are required. "
+            + "Check list_members first so nobody is added twice. "
+            + "member_number and sport_id only for Grazer VSC members (member_of_gvsc true). "
             + "Protected data (SVNR, IBAN, birth date) can't be set here; it is entered in the app or web UI.",
             annotations = @Tool.Annotations(title = "Create member", readOnlyHint = false, destructiveHint = false, idempotentHint = false))
     String create_member(
@@ -104,16 +106,21 @@ public class MemberTools {
             @ToolArg(description = "Academic title", required = false) String title,
             @ToolArg(description = "Sport Austria id, e.g. St-0046", required = false) String sport_id,
             @ToolArg(description = "Default team role: player, coach or assistant", required = false) String default_function,
-            @ToolArg(description = "Whether a Grazer VSC club member; default true", required = false) Boolean member_of_gvsc,
+            @ToolArg(description = "Whether a Grazer VSC club member; default false", required = false) Boolean member_of_gvsc,
             @ToolArg(description = "Free-text notes. Don't put health or other protected data here", required = false) String notes) {
         return runner.run("create_member", user -> {
             requirePermission(user, Permission.MEMBERS_MANAGE);
             String first = required(first_name, "first_name");
             String last = required(last_name, "last_name");
+            boolean gvsc = Boolean.TRUE.equals(member_of_gvsc);
+            if (!gvsc && (!or(member_number, "").isBlank() || !or(sport_id, "").isBlank())) {
+                throw new IllegalArgumentException(
+                        "member_number and sport_id are only for Grazer VSC members: set member_of_gvsc to true.");
+            }
             MemberRecord record = new MemberRecord(UUID.randomUUID().toString().toUpperCase(Locale.ROOT), first, last,
                     or(street, ""), or(zip, ""), or(city, ""), or(country, ""), or(email, ""), or(phone, ""),
                     or(member_number, ""), Instant.now(), or(notes, ""), or(gender, ""), or(title, ""), or(sport_id, ""),
-                    or(default_function, ""), member_of_gvsc == null || member_of_gvsc, MemberPrivate.EMPTY, MemberStatus.NEW);
+                    or(default_function, ""), gvsc, MemberPrivate.EMPTY, MemberStatus.NEW);
             user.roster().save(record, false, user.id());
             return memberDetails(record);
         });

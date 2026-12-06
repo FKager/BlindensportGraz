@@ -7,6 +7,7 @@ struct MemberDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @State private var showApplication = false
+    @State private var showNewContact = false
     @Query private var approvals: [AccountApproval]
 
     /// The account an admin linked to this entry — its profile photo goes
@@ -91,6 +92,14 @@ struct MemberDetailView: View {
                 StackedField(label: "Notizen", text: $member.notes, axis: .vertical)
                     .lineLimit(3...6)
             }
+            Section {
+                Button {
+                    showNewContact = true
+                } label: {
+                    Label("Zu Kontakten hinzufügen", systemImage: "person.crop.circle.badge.plus")
+                }
+                .accessibilityHint("Öffnet einen neuen Kontakt mit Name, Adresse, E-Mail und Telefon zum Prüfen und Sichern.")
+            }
             FormActionButtons(primaryTitle: "Fertig", cancelTitle: nil, onPrimary: { dismiss() })
         }
         .navigationTitle(member.fullName)
@@ -102,6 +111,9 @@ struct MemberDetailView: View {
         }
         .onDisappear {
             MemberService.save(member, modelContext: modelContext)
+        }
+        .sheet(isPresented: $showNewContact) {
+            NewContactSheet(contact: MemberContact.contact(for: member)) { showNewContact = false }
         }
         .sheet(isPresented: $showApplication) {
             GVSCApplicationView(member: member, photoUserID: linkedUserID)

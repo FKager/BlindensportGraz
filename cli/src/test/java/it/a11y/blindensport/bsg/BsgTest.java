@@ -287,4 +287,39 @@ class BsgTest {
 
         assertEquals(2, run("members", "list", "--status", "weg"));
     }
+
+    @Test
+    void addSendsOnlyTheNameAndNoClubMembershipByDefault() {
+        server.stubFor(post(urlEqualTo("/api/members")).willReturn(aResponse().withStatus(201)
+                .withHeader("Content-Type", "application/json")
+                .withBody("{\"id\":\"A\",\"firstName\":\"Anna\",\"lastName\":\"Muster\",\"status\":\"new\",\"memberOfGVSC\":false}")));
+
+        assertEquals(0, run("members", "add", "Anna", "Muster"));
+
+        server.verify(postRequestedFor(urlEqualTo("/api/members"))
+                .withRequestBody(equalToJson("{\"firstName\":\"Anna\",\"lastName\":\"Muster\",\"memberOfGVSC\":false}")));
+        assertTrue(out.toString().contains("Angelegt: Muster Anna, neu"), out.toString());
+    }
+
+    @Test
+    void addSendsTheClubFieldsWithGvsc() {
+        server.stubFor(post(urlEqualTo("/api/members")).willReturn(aResponse().withStatus(201)
+                .withHeader("Content-Type", "application/json")
+                .withBody("{\"id\":\"B\",\"firstName\":\"Ben\",\"lastName\":\"Berg\",\"memberNumber\":\"42\",\"status\":\"new\"}")));
+
+        assertEquals(0, run("members", "add", "Ben", "Berg", "--gvsc", "--member-number", "42",
+                "--sport-id", "St-0046", "--email", "ben@example.org", "--city", "Graz"));
+
+        server.verify(postRequestedFor(urlEqualTo("/api/members")).withRequestBody(equalToJson(
+                "{\"firstName\":\"Ben\",\"lastName\":\"Berg\",\"memberOfGVSC\":true,\"memberNumber\":\"42\","
+                        + "\"sportId\":\"St-0046\",\"email\":\"ben@example.org\",\"city\":\"Graz\"}")));
+        assertTrue(out.toString().contains("Angelegt: Berg Ben (Nr. 42), neu"), out.toString());
+    }
+
+    @Test
+    void addRefusesClubFieldsWithoutGvscBeforeSending() {
+        assertEquals(2, run("members", "add", "Anna", "Muster", "--member-number", "7"));
+        assertTrue(err.toString().contains("nur mit --gvsc"), err.toString());
+        assertEquals(0, server.getAllServeEvents().size());
+    }
 }

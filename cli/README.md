@@ -52,6 +52,8 @@ written.
 ./bsg accounts list                            # all accounts: role, approval, blocked
 ./bsg accounts set-role anna@example.org coach # member | coach | admin | root | none
 ./bsg members list [Suche] [--status new]      # roster by last name, never protected data
+./bsg members add Anna Muster [--email …]      # new entry; only the name is required
+./bsg members add Ben Berg --gvsc --member-number 42 --sport-id St-0046  # club member
 ./bsg members import roster.json               # create or fully overwrite (by id)
 ./bsg members import roster.json --fill        # only fill blank fields (match by name)
 ```
