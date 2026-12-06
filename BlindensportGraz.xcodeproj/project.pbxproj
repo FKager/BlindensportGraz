@@ -172,6 +172,7 @@
 		7C3D22C9272F5C53E0561E74 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55F8AAE5D6A64CE88C97B90C /* MainTabView.swift */; };
 		7D3643B73FEB07991370B8F5 /* WidgetShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A28A44A96175FC98D11BC51 /* WidgetShared.swift */; };
 		7DBA7F3A6472A2ED932F036D /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B00C365E9BA6D144461ECED /* WelcomeView.swift */; };
+		7EDF3A34673B14E181888774 /* MemberContact.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C6F490934BE37F283CE67E /* MemberContact.swift */; };
 		7F5A696C7FB1F02D000904EA /* AppleSignIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBBB306FFBB4CA0C154BBFD8 /* AppleSignIn.swift */; };
 		7F771F10CC43159A57E31945 /* SectionHeading.swift in Sources */ = {isa = PBXBuildFile; fileRef = E80B017B10C741F640E92465 /* SectionHeading.swift */; };
 		81E796CD8834B2934DE0DD17 /* BudgetCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 195232C3C089F14F487440ED /* BudgetCategory.swift */; };
@@ -243,6 +244,7 @@
 		B0A799E8BD3495BEEF079CD5 /* SupabaseSyncPagingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61C91727D75C945BC188BDC8 /* SupabaseSyncPagingTests.swift */; };
 		B0AE4E7541D7FB4FB7CFF189 /* SupabaseSyncRetryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77E0DCABE9EFD83D0C4C1FF2 /* SupabaseSyncRetryTests.swift */; };
 		B16AA2B344FD7A01AD295221 /* GVSCApplicationDocumentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93ECDCC00FB24E03F7185E9B /* GVSCApplicationDocumentTests.swift */; };
+		B2D4FE85E05DC10A0DD06390 /* MemberCreationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8304801C77420F3E52DBE356 /* MemberCreationTests.swift */; };
 		B37D2E3496FE0C5ACF3D516D /* BudgetEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 676894433EB27D9036FEA827 /* BudgetEntry.swift */; };
 		B3D450FA8E7B877B2702B0B9 /* ActivityOverviewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D373083E9B67C85D9F010961 /* ActivityOverviewTests.swift */; };
 		B46ADF1131993897E629D467 /* InvitationEventTypeDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 653E14E39B5610371DA0BE91 /* InvitationEventTypeDetector.swift */; };
@@ -325,6 +327,7 @@
 		EC26DE03DD265085412F58BF /* RoleChangeLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2441D549FF70392CCDA8F5C /* RoleChangeLog.swift */; };
 		EC512DCF3F93119E2372E06D /* TournamentDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8942A10F2965E8E7A367AFC1 /* TournamentDetailView.swift */; };
 		ED1568FA4D24D0AD6EEBB8FE /* BudgetSummaryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BEE8E4A76989A629C983D37 /* BudgetSummaryTests.swift */; };
+		ED1F664A30D59050DDB28D4F /* NewContactSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67C6B43E43730D06489A5D5A /* NewContactSheet.swift */; };
 		ED5EE84AB196BCBFD84AC306 /* BudgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A5FB5B7037057907DA0D6A2 /* BudgetView.swift */; };
 		EE20FA2A53E0E7D4C53B8ECC /* SportPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 681CBC9C78BF19794BBFCA94 /* SportPicker.swift */; };
 		EE219C0BC9CCEE7D9FD6806A /* EventType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48C38C7083FE213A7F403D84 /* EventType.swift */; };
@@ -524,6 +527,7 @@
 		66EDD18283FFECCA91ECF0DE /* ReportPrinter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportPrinter.swift; sourceTree = "<group>"; };
 		676894433EB27D9036FEA827 /* BudgetEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BudgetEntry.swift; sourceTree = "<group>"; };
 		6797867F82D7447097840E25 /* SammelabrechnungSeasonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SammelabrechnungSeasonView.swift; sourceTree = "<group>"; };
+		67C6B43E43730D06489A5D5A /* NewContactSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewContactSheet.swift; sourceTree = "<group>"; };
 		681CBC9C78BF19794BBFCA94 /* SportPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SportPicker.swift; sourceTree = "<group>"; };
 		69C50588D830BD20FBEA4A28 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		69F2DD77811BE533E235A51B /* TN_TeilnehmerInnenliste.xlsx */ = {isa = PBXFileReference; path = TN_TeilnehmerInnenliste.xlsx; sourceTree = "<group>"; };
@@ -574,6 +578,7 @@
 		824E6461E899485CF2C9B1DA /* AttendanceService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttendanceService.swift; sourceTree = "<group>"; };
 		827597843FB45B25C9430668 /* LegacyFileCleanup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyFileCleanup.swift; sourceTree = "<group>"; };
 		82D2B0CB16879F93A93EAA3E /* EventDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventDetailView.swift; sourceTree = "<group>"; };
+		8304801C77420F3E52DBE356 /* MemberCreationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemberCreationTests.swift; sourceTree = "<group>"; };
 		834242B173C342755481A4B6 /* RecordPushQueue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordPushQueue.swift; sourceTree = "<group>"; };
 		8438DD84B10BB0F0F9C99A25 /* MemberImportExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemberImportExport.swift; sourceTree = "<group>"; };
 		857C23DF2DF4F6ABBAC70B30 /* BudgetEntryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BudgetEntryService.swift; sourceTree = "<group>"; };
@@ -704,6 +709,7 @@
 		E2ADECBE2E67001745F7E0BD /* SupabaseMemberPrivateService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseMemberPrivateService.swift; sourceTree = "<group>"; };
 		E30F49B8EA677FB1BECAFBB6 /* AccountApproval.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountApproval.swift; sourceTree = "<group>"; };
 		E311FD2552040187DB7B8D4D /* NetworkMonitorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkMonitorTests.swift; sourceTree = "<group>"; };
+		E5C6F490934BE37F283CE67E /* MemberContact.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemberContact.swift; sourceTree = "<group>"; };
 		E67DC29FB60D9C1515D9E13F /* CatalogEntryForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogEntryForm.swift; sourceTree = "<group>"; };
 		E6A063A6B4B54659EA94FA51 /* TournamentInvitationLimitsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TournamentInvitationLimitsTests.swift; sourceTree = "<group>"; };
 		E80B017B10C741F640E92465 /* SectionHeading.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionHeading.swift; sourceTree = "<group>"; };
@@ -831,12 +837,14 @@
 				22F8F25F7F2FB67FE353E669 /* GVSCApplicationView.swift */,
 				8C6156FFEC4B50820A3E57B2 /* MemberChangeRequestDetailView.swift */,
 				1937F48132A2E153DF65822D /* MemberChangeRequestsView.swift */,
+				E5C6F490934BE37F283CE67E /* MemberContact.swift */,
 				F3038940BF292B84D777EB7F /* MemberDetailView.swift */,
 				8438DD84B10BB0F0F9C99A25 /* MemberImportExport.swift */,
 				AB15E3D18C85C78B25FC2AB6 /* MemberListView.swift */,
 				0FE8609DFBB8935BBE5DFA65 /* MemberRow.swift */,
 				DDBEB7000E1FCDA79D423C53 /* MembersListView.swift */,
 				DCB5C08892B662A58A1035C8 /* MyMemberView.swift */,
+				67C6B43E43730D06489A5D5A /* NewContactSheet.swift */,
 				A8CB854EC924E24CFFFB72B9 /* PersonenListView.swift */,
 			);
 			path = Members;
@@ -922,6 +930,7 @@
 				BAAC631C96EDBEFD2508FEA0 /* KostZFixtureTests.swift */,
 				F4FD01BA581B183416312D98 /* LegacyFileCleanupTests.swift */,
 				1A7E0D8CC516BF32B06DEC40 /* MemberChangeRequestTests.swift */,
+				8304801C77420F3E52DBE356 /* MemberCreationTests.swift */,
 				D338EFF67001DA0AFB208CF3 /* MemberImportExportTests.swift */,
 				7B5AD6FC72AFA40C52705EDD /* MemberListSectionsTests.swift */,
 				FD1B40457372FFF65FECE717 /* MemberMembershipRequestTests.swift */,
@@ -1721,6 +1730,7 @@
 				236350B21BD6A439DEDA7C36 /* MemberChangeRequestDetailView.swift in Sources */,
 				8B7AD37F95C38466799092B6 /* MemberChangeRequestService.swift in Sources */,
 				69FC518906C4FC90A1B9A01D /* MemberChangeRequestsView.swift in Sources */,
+				7EDF3A34673B14E181888774 /* MemberContact.swift in Sources */,
 				BF4898D2C12354648CCBE014 /* MemberDetailView.swift in Sources */,
 				3434FCF7BD8E02067FAE65F4 /* MemberImportExport.swift in Sources */,
 				EF041BE3E37AB25A3D66175B /* MemberListView.swift in Sources */,
@@ -1736,6 +1746,7 @@
 				00939AFF340BACB92DA1120A /* ModelSchema.swift in Sources */,
 				CCCDA4CC00ABF3FB2EFA477D /* MyMemberView.swift in Sources */,
 				70642E6CE26BBBA7B289AAFA /* NetworkMonitor.swift in Sources */,
+				ED1F664A30D59050DDB28D4F /* NewContactSheet.swift in Sources */,
 				9C7370FF28EA896E33D34B8F /* NextEventLookup.swift in Sources */,
 				C014E8706A0ED6031A2BB385 /* NextUpCard.swift in Sources */,
 				94D5F6E65FBF4ADC41BE2349 /* NumberPicker.swift in Sources */,
@@ -1908,6 +1919,7 @@
 				9E56A296DDFB16388F567946 /* KostZFixtureTests.swift in Sources */,
 				3380C6B95434CF3EC92F424A /* LegacyFileCleanupTests.swift in Sources */,
 				A85DC44FC35FCC968B4C0998 /* MemberChangeRequestTests.swift in Sources */,
+				B2D4FE85E05DC10A0DD06390 /* MemberCreationTests.swift in Sources */,
 				4E13B12C366BB2656C4E5476 /* MemberImportExportTests.swift in Sources */,
 				29E3075C16CD9B6CA0A9386C /* MemberListSectionsTests.swift in Sources */,
 				3AB146C9AA3E2B0778438108 /* MemberMembershipRequestTests.swift in Sources */,

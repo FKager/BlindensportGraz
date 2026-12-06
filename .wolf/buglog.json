@@ -11338,6 +11338,24 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-05T22:20:00+01:00"
+    },
+    {
+      "id": "bug-673",
+      "timestamp": "2026-12-06T10:00:00+01:00",
+      "error_message": "User: creating a member should need only the name; Grazer VSC fields (number, classification, ...) only when 'Mitglied Grazer VSC' is on; CLI and MCP must be able to create members; export to iPhone contacts",
+      "file": "BlindensportGraz/Features/Members/AddMemberView.swift",
+      "root_cause": "AddMemberView showed every field with memberOfGVSC defaulting to true; bsg had no create command; MCP create_member defaulted member_of_gvsc to true",
+      "fix": "AddMemberView uses an uninserted Member draft, GVSC toggle off by default, club fields + GVSCApplicationFieldsSections only when on, Member.prepareNewEntry() clears hidden club fields; bsg members add (POST /api/members); MCP create_member default false + refuses number/sport_id without GVSC; MemberContact + NewContactSheet (CNContactViewController forNewContact)",
+      "tags": [
+        "members",
+        "gvsc",
+        "cli",
+        "mcp",
+        "contacts"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-06T10:00:00+01:00"
     }
   ]
 }

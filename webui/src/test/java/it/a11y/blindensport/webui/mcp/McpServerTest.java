@@ -371,6 +371,24 @@ class McpServerTest {
     }
 
     @Test
+    void aNewMemberNeedsOnlyTheNameAndIsNoClubMemberByDefault() {
+        String session = initialize(ADMIN_TOKEN);
+        String result = call(ADMIN_TOKEN, session, "create_member", "{\"first_name\":\"Neu\",\"last_name\":\"Mitglied\"}");
+        assertTrue(result.contains("\\\"status\\\":\\\"new\\\""), result);
+        mock.verify(postRequestedFor(urlPathEqualTo("/rest/v1/members"))
+                .withRequestBody(com.github.tomakehurst.wiremock.client.WireMock.containing("\"member_of_gvsc\":false")));
+    }
+
+    @Test
+    void clubFieldsWithoutClubMembershipAreRefused() {
+        String session = initialize(ADMIN_TOKEN);
+        String result = call(ADMIN_TOKEN, session, "create_member",
+                "{\"first_name\":\"Neu\",\"last_name\":\"Mitglied\",\"member_number\":\"7\"}");
+        assertTrue(result.contains("\"isError\":true"), result);
+        mock.verify(0, postRequestedFor(urlPathEqualTo("/rest/v1/members")));
+    }
+
+    @Test
     void withoutThePermissionAToolExplainsItself() {
         String session = initialize(ADMIN_TOKEN);
         String result = call(ADMIN_TOKEN, session, "create_prae_forms", "{\"month\":3,\"year\":2026}");
