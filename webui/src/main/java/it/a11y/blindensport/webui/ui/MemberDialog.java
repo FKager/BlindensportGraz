@@ -85,6 +85,8 @@ class MemberDialog extends Dialog {
     private final Select<String> consentDataTransfer = new Select<>();
     private final Select<String> consentPhotos = new Select<>();
     private final MemberHealth existingHealth;
+    /** Shown for a new entry only once "Mitglied des Grazer VSC" is ticked (user request 2026-12-06). */
+    private final List<Component> clubOnly = new java.util.ArrayList<>();
 
     /**
      * @param existing    null for a new entry
@@ -135,10 +137,11 @@ class MemberDialog extends Dialog {
         membershipType.setLabel("Mitgliedsart");
         membershipType.setItems("", "active", "supporting");
         membershipType.setItemLabelGenerator(MEMBERSHIP_TYPES::get);
-        add(section("Beitrittserklärung Grazer VSC", form(membershipType, citizenship, mobile)),
-                section("Gesetzliche:r Vertreter:in (nur bei Minderjährigen)", form(guardianFirstName, guardianLastName,
-                        guardianStreet, guardianZip, guardianCity, guardianPhone, guardianMobile, guardianEmail)),
-                section("Notizen", notesForm));
+        Component applicationSection = section("Beitrittserklärung Grazer VSC", form(membershipType, citizenship, mobile));
+        Component guardianSection = section("Gesetzliche:r Vertreter:in (nur bei Minderjährigen)", form(guardianFirstName,
+                guardianLastName, guardianStreet, guardianZip, guardianCity, guardianPhone, guardianMobile, guardianEmail));
+        add(applicationSection, guardianSection, section("Notizen", notesForm));
+        clubOnly.addAll(List.of(memberNumber, joinedAt, sportId, applicationSection, guardianSection));
         if (canReadPrivate) {
             FormLayout privateForm = form(svnr, iban, birthDate, lastMedicalExamination);
             Paragraph hint = new Paragraph(this.canWritePrivate
@@ -152,8 +155,10 @@ class MemberDialog extends Dialog {
             }
             consentDataTransfer.setLabel("Datenweitergabe an Fach-/Dachverbände");
             consentPhotos.setLabel("Foto- und Videoaufnahmen");
-            add(section("Behinderung und Einwilligungen",
-                    form(disabilityType, disabilityClass, disabilityCause, consentDataTransfer, consentPhotos)));
+            Component healthSection = section("Behinderung und Einwilligungen",
+                    form(disabilityType, disabilityClass, disabilityCause, consentDataTransfer, consentPhotos));
+            add(healthSection);
+            clubOnly.addAll(List.of(lastMedicalExamination, healthSection));
             for (Component field : new Component[] {svnr, iban, birthDate, lastMedicalExamination,
                     disabilityType, disabilityClass, disabilityCause, consentDataTransfer, consentPhotos}) {
                 ((com.vaadin.flow.component.HasEnabled) field).setEnabled(this.canWritePrivate);
@@ -162,6 +167,8 @@ class MemberDialog extends Dialog {
 
         fill(existing);
         fillApplication(application, health);
+        memberOfGVSC.addValueChangeListener(e -> showClubFields());
+        showClubFields();
 
         Button save = new Button("Speichern", e -> {
             if (firstName.getValue().isBlank() || lastName.getValue().isBlank()) {
@@ -186,6 +193,16 @@ class MemberDialog extends Dialog {
         });
     }
 
+    /** Editing shows everything; a new entry shows the club fields only for Grazer VSC members. */
+    private boolean clubFieldsHidden() {
+        return existing == null && !memberOfGVSC.getValue();
+    }
+
+    private void showClubFields() {
+        boolean visible = !clubFieldsHidden();
+        clubOnly.forEach(component -> component.setVisible(visible));
+    }
+
     private static FormLayout form(Component... fields) {
         FormLayout form = new FormLayout(fields);
         form.setResponsiveSteps(new FormLayout.ResponsiveStep("0", 1), new FormLayout.ResponsiveStep("32rem", 2));
@@ -205,7 +222,7 @@ class MemberDialog extends Dialog {
 
     private void fill(MemberRecord r) {
         if (r == null) {
-            memberOfGVSC.setValue(true);
+            memberOfGVSC.setValue(false);
             joinedAt.setValue(LocalDate.now(java.time.ZoneId.of("Europe/Vienna")));
             gender.setValue("");
             return;
@@ -241,16 +258,17 @@ class MemberDialog extends Dialog {
         Instant joined = joinedAt.getValue() == null
                 ? (existing != null ? existing.joinedAt() : Instant.now())
                 : keepTimeOfDay(joinedAt.getValue(), existing == null ? null : existing.joinedAt());
+        boolean hidden = clubFieldsHidden();
         MemberPrivate privateData = canWritePrivate
                 ? new MemberPrivate(svnr.getValue().trim(), iban.getValue().trim(),
-                        instant(birthDate.getValue()), instant(lastMedicalExamination.getValue()))
+                        instant(birthDate.getValue()), hidden ? null : instant(lastMedicalExamination.getValue()))
                 : existing == null ? MemberPrivate.EMPTY : existing.privateData();
         return new MemberRecord(
                 existing == null ? UUID.randomUUID().toString().toUpperCase() : existing.id(),
                 firstName.getValue().trim(), lastName.getValue().trim(),
                 street.getValue(), zip.getValue(), city.getValue(), country.getValue(),
-                email.getValue(), phone.getValue(), memberNumber.getValue(), joined, notes.getValue(),
-                genderValue, title.getValue(), sportId.getValue(), defaultFunction.getValue(),
+                email.getValue(), phone.getValue(), hidden ? "" : memberNumber.getValue(), joined, notes.getValue(),
+                genderValue, title.getValue(), hidden ? "" : sportId.getValue(), defaultFunction.getValue(),
                 memberOfGVSC.getValue(), privateData, status.getValue());
     }
 
@@ -274,6 +292,9 @@ class MemberDialog extends Dialog {
     }
 
     private MemberApplication application(Instant appliedAt) {
+        if (clubFieldsHidden()) {
+            return MemberApplication.EMPTY;
+        }
         return new MemberApplication(membershipType.getValue(), citizenship.getValue().trim(), mobile.getValue().trim(),
                 guardianFirstName.getValue().trim(), guardianLastName.getValue().trim(),
                 guardianStreet.getValue().trim(), guardianZip.getValue().trim(), guardianCity.getValue().trim(),
@@ -282,6 +303,9 @@ class MemberDialog extends Dialog {
     }
 
     private MemberHealth health() {
+        if (clubFieldsHidden()) {
+            return MemberHealth.EMPTY;
+        }
         return new MemberHealth(disabilityType.getValue().trim(), disabilityClass.getValue().trim(),
                 disabilityCause.getValue().trim(), consent(consentDataTransfer.getValue()),
                 consent(consentPhotos.getValue()));
