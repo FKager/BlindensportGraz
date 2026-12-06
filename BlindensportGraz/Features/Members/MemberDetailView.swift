@@ -8,6 +8,14 @@ struct MemberDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var showApplication = false
     @State private var showNewContact = false
+    @State private var pendingDeletion: Member?
+    /// Set once deleted, so leaving the screen doesn't save (and push) it again.
+    @State private var isDeleted = false
+
+    /// Deleting entries is root's (roles.assign), like on the server.
+    private var canDelete: Bool {
+        AuthContext.current?.can(.rolesAssign) ?? false
+    }
     @Query private var approvals: [AccountApproval]
 
     /// The account an admin linked to this entry — its profile photo goes
@@ -17,6 +25,15 @@ struct MemberDetailView: View {
     }
 
     var body: some View {
+        // After deleting, nothing may read the removed entry while closing.
+        if isDeleted {
+            Color.clear
+        } else {
+            form
+        }
+    }
+
+    private var form: some View {
         Form {
             Section(heading: "Mitglied") {
                 StackedField(label: "Vorname", text: $member.firstName)
@@ -100,6 +117,20 @@ struct MemberDetailView: View {
                 }
                 .accessibilityHint("Öffnet einen neuen Kontakt mit Name, Adresse, E-Mail und Telefon zum Prüfen und Sichern.")
             }
+            if canDelete {
+                Section {
+                    Button(role: .destructive) {
+                        pendingDeletion = member
+                    } label: {
+                        Label("Mitglied löschen", systemImage: "trash")
+                    }
+                } footer: {
+                    if !MemberService.blockingTeams(of: member).isEmpty {
+                        Text("Noch im Team \(MemberService.blockingTeams(of: member).joined(separator: ", ")) – vor dem Löschen aus dem Team entfernen.")
+                            .foregroundStyle(Theme.Palette.secondary)
+                    }
+                }
+            }
             FormActionButtons(primaryTitle: "Fertig", cancelTitle: nil, onPrimary: { dismiss() })
         }
         .navigationTitle(member.fullName)
@@ -110,7 +141,12 @@ struct MemberDetailView: View {
             }
         }
         .onDisappear {
+            guard !isDeleted else { return }
             MemberService.save(member, modelContext: modelContext)
+        }
+        .memberDeletion($pendingDeletion) {
+            isDeleted = true
+            dismiss()
         }
         .sheet(isPresented: $showNewContact) {
             NewContactSheet(contact: MemberContact.contact(for: member)) { showNewContact = false }
