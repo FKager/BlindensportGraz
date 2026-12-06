@@ -51,6 +51,8 @@ final class SupabaseSyncRetryTests: XCTestCase {
     func testRealRefusalsAreStillDropped() {
         XCTAssertTrue(SupabaseSync.isDenied(PostgrestError(code: "42501", message: "new row violates row-level security policy")))
         XCTAssertTrue(SupabaseSync.isDenied(PostgrestError(code: "23505", message: "duplicate key")))
+        // A missing parent row (new member's contacts before the member) is retried, not dropped.
+        XCTAssertFalse(SupabaseSync.isDenied(PostgrestError(code: "23503", message: "violates foreign key constraint")))
         XCTAssertTrue(SupabaseSync.isDenied(PostgrestError(code: "PGRST303", message: "JWT claims validation failed")))
         XCTAssertTrue(SupabaseSync.isDenied(StorageError(statusCode: "403", message: "new row violates row-level security policy")))
         XCTAssertFalse(SupabaseSync.isExpiredSession(PostgrestError(code: "42501", message: "permission denied")))

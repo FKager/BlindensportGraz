@@ -97,7 +97,8 @@ extension SupabaseSync {
         // Only accounts that may see contacts send them — anyone else would
         // overwrite them with the blanks their cache holds.
         if AuthContext.current?.can(.membersManage) == true {
-            save(MemberContactDBRow(member), table: "member_contacts", id: member.id)
+            // member_contacts.id references members.id: sent after the member.
+            save(MemberContactDBRow(member), table: "member_contacts", id: member.id, after: "members")
         }
     }
 

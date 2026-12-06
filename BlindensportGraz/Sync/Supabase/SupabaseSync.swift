@@ -114,7 +114,11 @@ final class SupabaseSync {
         if isExpiredSession(error) { return false }
         if let error = error as? PostgrestError {
             // 42501 RLS / privilege, 23xxx constraint violations, other PGRST3xx JWT problems.
+            // Not 23503 (missing parent row): the parent is usually still on
+            // its way (a new member's contacts before the member), so the
+            // write is retried and stays queued instead of being dropped.
             let code = error.code ?? ""
+            if code == "23503" { return false }
             return code == "42501" || code.hasPrefix("23") || code.hasPrefix("PGRST3")
         }
         if let error = error as? StorageError {
@@ -140,10 +144,14 @@ final class SupabaseSync {
     // MARK: - Push
 
     /// Upsert one row (outbox-backed).
-    func save<Row: Encodable>(_ row: Row, table: String, id: UUID) {
+    /// `after`: the parent table whose row with the same id must arrive
+    /// first (`member_contacts` → `members`); the write then waits for it,
+    /// or the server refuses it for the missing parent.
+    func save<Row: Encodable>(_ row: Row, table: String, id: UUID, after parentTable: String? = nil) {
         let payload = Self.payload(row)
         let version = enqueue(operation: PendingPush.saveOperation, table: table, id: id, payload: payload)
-        send("push to \(table) \(id)", table: table, id: id, version: version) {
+        send("push to \(table) \(id)", table: table, id: id, version: version,
+             queueKey: parentTable.map { Self.outboxKey(table: $0, id: id) }) {
             try await self.upsert(payload: payload, table: table)
         }
     }
@@ -161,9 +169,9 @@ final class SupabaseSync {
     /// only this write's own outbox version is cleared afterwards — so two
     /// quick edits can neither arrive in the wrong order nor lose the newer
     /// one. A failed write stays queued for `drainOutbox`.
-    private func send(_ description: String, table: String, id: UUID, version: Date?,
+    private func send(_ description: String, table: String, id: UUID, version: Date?, queueKey: String? = nil,
                       operation: @escaping @MainActor () async throws -> Void) {
-        pushQueue.enqueue(key: Self.outboxKey(table: table, id: id)) {
+        pushQueue.enqueue(key: queueKey ?? Self.outboxKey(table: table, id: id)) {
             let outcome = await self.performWithRetry(description,
                                                       isCurrent: { self.isOutboxEntryCurrent(table: table, id: id, version: version) },
                                                       operation: operation)

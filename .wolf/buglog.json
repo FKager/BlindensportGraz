@@ -11374,6 +11374,24 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-06T06:10:00+01:00"
+    },
+    {
+      "id": "bug-675",
+      "timestamp": "2026-12-06T07:00:00+01:00",
+      "error_message": "User: creating a new member with name, e-mail and phone shows 'Synchronisierung fehlgeschlagen'",
+      "file": "BlindensportGraz/Sync/Supabase/SupabaseSync.swift",
+      "root_cause": "pushMember sends members and member_contacts through RecordPushQueue under different keys, so they run in parallel; member_contacts.id references members.id, so the contacts upsert can arrive first and fail with 23503, which isDenied treated as a permanent refusal: banner + outbox entry dropped (e-mail/phone/address never reach the server)",
+      "fix": "save(_:table:id:after:) queues member_contacts behind the members write (same queue key); isDenied no longer treats 23503 as denied, so a missing-parent write is retried and stays queued",
+      "tags": [
+        "sync",
+        "supabase",
+        "outbox",
+        "foreign-key",
+        "members"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-06T07:00:00+01:00"
     }
   ]
 }
