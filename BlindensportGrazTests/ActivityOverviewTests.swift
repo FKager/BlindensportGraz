@@ -92,6 +92,10 @@ final class ActivityOverviewTests: XCTestCase {
                        "Zoe Zach, Ida Cerny – Betreuer:innen: Max Berger")
         XCTAssertEqual(ActivityOverview.attendeesText(athletes: ["Zoe Zach"], staff: []), "Zoe Zach")
         XCTAssertEqual(ActivityOverview.attendeesText(athletes: [], staff: ["Max Berger"]), "Betreuer:innen: Max Berger")
+        XCTAssertEqual(ActivityOverview.attendeesLines(athletes: ["Zoe Zach", "Ida Cerny"], staff: ["Max Berger"]),
+                       "Zoe Zach\nIda Cerny\nBetreuer:innen:\nMax Berger")
+        XCTAssertEqual(ActivityOverview.attendeesLines(athletes: ["Zoe Zach"], staff: []), "Zoe Zach")
+        XCTAssertEqual(ActivityOverview.attendeesLines(athletes: [], staff: ["Max Berger"]), "Betreuer:innen:\nMax Berger")
     }
 
     func testYearsOfferEveryYearWithAnEventOrTournamentAndTheCurrentOne() throws {
@@ -140,6 +144,18 @@ final class ActivityOverviewTests: XCTestCase {
         XCTAssertNil(rows.first { $0.title == "Feier" }?.cost, "income is no cost")
     }
 
+    func testThePlaceIsTheCityWithAForeignCountryElseTheVenue() {
+        let start = date(2026, 3, 7)
+        XCTAssertEqual(ActivityOverview.place(of: SportEvent(title: "A", sport: "", location: "Graz",
+                                                             startDate: start, endDate: start)), "Graz")
+        XCTAssertEqual(ActivityOverview.place(of: SportEvent(title: "B", sport: "", location: "Halle", city: "Prag",
+                                                             country: "Tschechien", startDate: start, endDate: start)),
+                       "Prag, Tschechien")
+        XCTAssertEqual(ActivityOverview.place(of: SportEvent(title: "C", sport: "", location: "Halle", city: "Linz",
+                                                             country: "Österreich", startDate: start, endDate: start)),
+                       "Linz")
+    }
+
     func testTheClubCalendarIsVienna() {
         XCTAssertEqual(ActivityOverview.clubCalendar.timeZone.identifier, "Europe/Vienna")
     }
@@ -152,13 +168,21 @@ final class ActivityOverviewTests: XCTestCase {
     func testExportWritesAWorkbookWithHeaderAndEscapedRows() throws {
         let rows = [
             ActivityOverview.Row(id: UUID(), startDate: date(2026, 3, 7), endDate: date(2026, 3, 8),
-                                 title: "Cup <A&B>", typeName: "Turnier", athletes: ["Zoe Auer"], staff: ["Max Berger"], notes: "", cost: 123.456),
+                                 title: "Cup <A&B>", typeName: "Turnier", athletes: ["Zoe Auer", "Ida Cerny"], staff: ["Max Berger"], notes: "",
+                                 cost: 123.456, place: "Prag, Tschechien"),
             ActivityOverview.Row(id: UUID(), startDate: date(2026, 6, 1), endDate: date(2026, 6, 1, hour: 22),
                                  title: "Feier", typeName: "Vereinsveranstaltung", athletes: [], staff: [], notes: "Mit Buffet", cost: nil),
         ]
 
         let url = try ActivityOverviewExporter.export(year: 2026, rows: rows, calendar: calendar)
         XCTAssertEqual(url.lastPathComponent, "Vereinsaktivitäten 2026.xlsx")
+        let otherURL = try ActivityOverviewExporter.export(year: 2024, rows: rows, calendar: calendar)
+        var otherData = Data()
+        let otherArchive = try Archive(url: otherURL, accessMode: .read)
+        _ = try otherArchive.extract(try XCTUnwrap(otherArchive["xl/worksheets/sheet1.xml"])) { otherData.append($0) }
+        let otherSheet = String(decoding: otherData, as: UTF8.self)
+        XCTAssertTrue(otherSheet.contains(">Aktivitäten 2024</t>"), "title shows the chosen year")
+        XCTAssertFalse(otherSheet.contains("2026</t>"), "no other year in the title")
 
         let archive = try Archive(url: url, accessMode: .read)
         XCTAssertEqual(Set(archive.map(\.path)), ["[Content_Types].xml", "_rels/.rels", "xl/workbook.xml",
@@ -167,19 +191,25 @@ final class ActivityOverviewTests: XCTestCase {
         _ = try archive.extract(try XCTUnwrap(archive["xl/worksheets/sheet1.xml"])) { data.append($0) }
         let sheet = try XCTUnwrap(String(data: data, encoding: .utf8))
 
+        XCTAssertTrue(sheet.contains("<row r=\"1\"><c r=\"A1\" s=\"5\" t=\"inlineStr\"><is><t xml:space=\"preserve\">Aktivitäten 2026</t>"),
+                      "title row")
+        XCTAssertTrue(sheet.contains("<c r=\"A2\" s=\"1\" t=\"inlineStr\"><is><t xml:space=\"preserve\">Datum</t>"), "header in row 2")
         for header in ActivityOverviewExporter.headers { XCTAssertTrue(sheet.contains(">\(header)</t>"), header) }
         XCTAssertTrue(sheet.contains("Cup &lt;A&amp;B&gt;"))
-        XCTAssertTrue(sheet.contains("Zoe Auer – Betreuer:innen: Max Berger"))
-        XCTAssertTrue(sheet.contains("<c r=\"A2\" s=\"2\"><v>46088</v></c><c r=\"B2\" s=\"2\"><v>46089</v></c>"),
+        XCTAssertTrue(sheet.contains("<c r=\"E3\" s=\"3\" t=\"inlineStr\"><is><t xml:space=\"preserve\">Prag, Tschechien</t>"),
+                      "Ort in its own column")
+        XCTAssertFalse(sheet.contains("r=\"E4\""), "no place: empty cell")
+        XCTAssertTrue(sheet.contains(">Zoe Auer\nIda Cerny\nBetreuer:innen:\nMax Berger</t>"), "one member per line")
+        XCTAssertTrue(sheet.contains("<c r=\"A3\" s=\"2\"><v>46088</v></c><c r=\"B3\" s=\"2\"><v>46089</v></c>"),
                       "multi-day tournament gets an end date")
-        XCTAssertFalse(sheet.contains("r=\"B3\""), "one-day event: no end date")
+        XCTAssertFalse(sheet.contains("r=\"B4\""), "one-day event: no end date")
         XCTAssertTrue(sheet.contains("Mit Buffet"))
-        XCTAssertTrue(sheet.contains("<c r=\"F2\" s=\"4\"><v>123.46</v></c>"), "cost as a euro number")
-        XCTAssertFalse(sheet.contains("r=\"F3\""), "no cost entered: empty cell")
-        XCTAssertTrue(sheet.contains("<autoFilter ref=\"A1:G3\"/>"))
+        XCTAssertTrue(sheet.contains("<c r=\"G3\" s=\"4\"><v>123.46</v></c>"), "cost as a euro number")
+        XCTAssertFalse(sheet.contains("r=\"G4\""), "no cost entered: empty cell")
+        XCTAssertTrue(sheet.contains("<autoFilter ref=\"A2:H4\"/>"))
         var workbook = Data()
         _ = try archive.extract(try XCTUnwrap(archive["xl/workbook.xml"])) { workbook.append($0) }
-        XCTAssertTrue(String(decoding: workbook, as: UTF8.self).contains("'Aktivitäten 2026'!$A$1:$G$3</definedName>"),
+        XCTAssertTrue(String(decoding: workbook, as: UTF8.self).contains("'Aktivitäten 2026'!$A$2:$H$4</definedName>"),
                       "hidden filter range matches the autoFilter")
         for part in archive where part.path.hasSuffix(".xml") || part.path.hasSuffix(".rels") {
             var xml = Data()
