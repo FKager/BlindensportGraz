@@ -105,6 +105,10 @@ class ActivityOverviewTest {
                 ActivityOverview.attendeesText(List.of("Zoe Zach", "Ida Cerny"), List.of("Max Berger")));
         assertEquals("Zoe Zach", ActivityOverview.attendeesText(List.of("Zoe Zach"), List.of()));
         assertEquals("Betreuer:innen: Max Berger", ActivityOverview.attendeesText(List.of(), List.of("Max Berger")));
+        assertEquals("Zoe Zach\nIda Cerny\nBetreuer:innen:\nMax Berger",
+                ActivityOverview.attendeesLines(List.of("Zoe Zach", "Ida Cerny"), List.of("Max Berger")));
+        assertEquals("Zoe Zach", ActivityOverview.attendeesLines(List.of("Zoe Zach"), List.of()));
+        assertEquals("Betreuer:innen:\nMax Berger", ActivityOverview.attendeesLines(List.of(), List.of("Max Berger")));
     }
 
     @Test
@@ -134,11 +138,25 @@ class ActivityOverviewTest {
     }
 
     @Test
+    void thePlaceIsTheCityWithAForeignCountryElseTheVenue() {
+        ClubEvent venueOnly = event("a", "event", "A", "2026-03-07T08:00:00Z", "2026-03-07T16:00:00Z", "", "");
+        ClubEvent abroad = new ClubEvent("b", "tournament", "B", "Torball", "Halle", "", "", "Prag", "Tschechien",
+                Instant.parse("2026-03-07T08:00:00Z"), Instant.parse("2026-03-07T16:00:00Z"), "", "", null, null, null,
+                List.of(), "", "");
+        ClubEvent home = new ClubEvent("c", "tournament", "C", "Torball", "Halle", "", "", "Linz", "Österreich",
+                Instant.parse("2026-03-07T08:00:00Z"), Instant.parse("2026-03-07T16:00:00Z"), "", "", null, null, null,
+                List.of(), "", "");
+        assertEquals("Graz", new ActivityOverview.Row(venueOnly, "", List.of(), List.of(), "", null).place());
+        assertEquals("Prag, Tschechien", new ActivityOverview.Row(abroad, "", List.of(), List.of(), "", null).place());
+        assertEquals("Linz", new ActivityOverview.Row(home, "", List.of(), List.of(), "", null).place());
+    }
+
+    @Test
     void theWorkbookHasHeaderRowsAndEscapedText() throws Exception {
         ClubEvent cup = event("cup", "tournament", "Cup <A&B>", "2026-03-07T08:00:00Z", "2026-03-08T16:00:00Z", "", "");
         ClubEvent party = event("party", "event", "Feier", "2026-06-01T10:00:00Z", "2026-06-01T20:00:00Z", "Mit Buffet", "");
         List<ActivityOverview.Row> rows = List.of(
-                new ActivityOverview.Row(cup, "Turnier", List.of("Zoe Auer"), List.of("Max Berger"), "",
+                new ActivityOverview.Row(cup, "Turnier", List.of("Zoe Auer", "Ida Cerny"), List.of("Max Berger"), "",
                         new BigDecimal("123.456")),
                 new ActivityOverview.Row(party, "Vereinsveranstaltung", List.of(), List.of(), "Mit Buffet", null));
 
@@ -151,19 +169,27 @@ class ActivityOverviewTest {
                     .parse(new ByteArrayInputStream(part.getValue().getBytes(StandardCharsets.UTF_8)));
         }
         String sheet = parts.get("xl/worksheets/sheet1.xml");
+        assertTrue(sheet.contains("<row r=\"1\"><c r=\"A1\" s=\"5\" t=\"inlineStr\"><is><t xml:space=\"preserve\">Aktivitäten 2026</t>"),
+                "title row");
+        assertTrue(sheet.contains("<c r=\"A2\" s=\"1\" t=\"inlineStr\"><is><t xml:space=\"preserve\">Datum</t>"), "header in row 2");
         ActivityOverviewXlsx.HEADERS.forEach(h -> assertTrue(sheet.contains(">" + h + "</t>"), h));
         assertTrue(sheet.contains("Cup &lt;A&amp;B&gt;"), sheet);
-        assertTrue(sheet.contains("Zoe Auer – Betreuer:innen: Max Berger"), sheet);
-        assertTrue(sheet.contains("<c r=\"A2\" s=\"2\"><v>46088</v></c><c r=\"B2\" s=\"2\"><v>46089</v></c>"),
+        assertTrue(sheet.contains("<c r=\"E3\" s=\"3\" t=\"inlineStr\"><is><t xml:space=\"preserve\">Graz</t>"),
+                "Ort in its own column");
+        assertTrue(sheet.contains(">Zoe Auer\nIda Cerny\nBetreuer:innen:\nMax Berger</t>"), "one member per line");
+        assertTrue(sheet.contains("<c r=\"A3\" s=\"2\"><v>46088</v></c><c r=\"B3\" s=\"2\"><v>46089</v></c>"),
                 "multi-day tournament gets an end date");
-        assertFalse(sheet.contains("r=\"B3\""), "one-day event: no end date");
-        assertTrue(sheet.contains("<c r=\"F2\" s=\"4\"><v>123.46</v></c>"), "cost as a euro number");
-        assertFalse(sheet.contains("r=\"F3\""), "no cost entered: empty cell");
-        assertTrue(sheet.contains("<autoFilter ref=\"A1:G3\"/>"), sheet);
+        assertFalse(sheet.contains("r=\"B4\""), "one-day event: no end date");
+        assertTrue(sheet.contains("<c r=\"G3\" s=\"4\"><v>123.46</v></c>"), "cost as a euro number");
+        assertFalse(sheet.contains("r=\"G4\""), "no cost entered: empty cell");
+        assertTrue(sheet.contains("<autoFilter ref=\"A2:H4\"/>"), sheet);
         assertTrue(parts.get("xl/workbook.xml").contains("name=\"Aktivitäten 2026\""));
-        assertTrue(parts.get("xl/workbook.xml").contains("'Aktivitäten 2026'!$A$1:$G$3</definedName>"),
+        assertTrue(parts.get("xl/workbook.xml").contains("'Aktivitäten 2026'!$A$2:$H$4</definedName>"),
                 "hidden filter range matches the autoFilter");
         assertEquals("Vereinsaktivitäten 2026.xlsx", ActivityOverviewXlsx.fileName(2026));
+        String other = unzip(ActivityOverviewXlsx.of(2024, rows)).get("xl/worksheets/sheet1.xml");
+        assertTrue(other.contains(">Aktivitäten 2024</t>"), "title shows the chosen year");
+        assertFalse(other.contains("2026</t>"), "no other year in the title");
     }
 
     private static Map<String, String> unzip(byte[] zip) throws IOException {

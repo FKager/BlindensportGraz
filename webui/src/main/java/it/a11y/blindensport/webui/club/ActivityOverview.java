@@ -8,6 +8,7 @@ import it.a11y.blindensport.webui.club.ClubModels.Membership;
 import it.a11y.blindensport.webui.members.MemberRecord;
 import it.a11y.blindensport.webui.members.MemberStore;
 import it.a11y.blindensport.webui.prae.PraeCalculator.AccountName;
+import it.a11y.blindensport.webui.reports.Places;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -44,9 +45,20 @@ public final class ActivityOverview {
             return all;
         }
 
-        /** "Anna Auer, Max Berger – Betreuer:innen: Uli Dorn" (web UI, Excel). */
+        /** "Anna Auer, Max Berger – Betreuer:innen: Uli Dorn" (web UI). */
         public String attendeesText() {
             return ActivityOverview.attendeesText(athletes, staff);
+        }
+
+        /** Excel: one name per line, the rest after a "Betreuer:innen:" line. */
+        public String attendeesLines() {
+            return ActivityOverview.attendeesLines(athletes, staff);
+        }
+
+        /** "Ort" in Excel: the city (a foreign country appended, as in the other reports), else the venue name. */
+        public String place() {
+            String city = Places.withForeignCountry(event.city(), event.country()).strip();
+            return city.isEmpty() ? Objects.toString(event.location(), "").strip() : city;
         }
     }
 
@@ -55,6 +67,16 @@ public final class ActivityOverview {
     }
 
     private record Person(String lastName, String firstName, String name, boolean athlete) {
+    }
+
+    static String attendeesLines(List<String> athletes, List<String> staff) {
+        if (staff.isEmpty()) {
+            return String.join("\n", athletes);
+        }
+        List<String> lines = new ArrayList<>(athletes);
+        lines.add("Betreuer:innen:");
+        lines.addAll(staff);
+        return String.join("\n", lines);
     }
 
     static String attendeesText(List<String> athletes, List<String> staff) {

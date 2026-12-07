@@ -17,14 +17,33 @@ enum ActivityOverview {
         /// PRAE entered at Anwesenheit plus the budget's "Veranstaltungskosten"
         /// linked to the event (as in the Vereinsbudget); nil when neither exists.
         let cost: Double?
+        /// "Ort" in the Excel file: the city (a foreign country appended, as
+        /// in the other reports), else the venue name.
+        var place: String = ""
 
         /// Sportler:innen first, then the rest.
         var attendees: [String] { athletes + staff }
 
-        /// "Anna Auer, Max Berger – Betreuer:innen: Uli Dorn" (app, Excel).
+        /// "Anna Auer, Max Berger – Betreuer:innen: Uli Dorn" (app).
         var attendeesText: String {
             ActivityOverview.attendeesText(athletes: athletes, staff: staff)
         }
+
+        /// Excel: one name per line, the rest after a "Betreuer:innen:" line.
+        var attendeesLines: String {
+            ActivityOverview.attendeesLines(athletes: athletes, staff: staff)
+        }
+    }
+
+    static func attendeesLines(athletes: [String], staff: [String]) -> String {
+        guard !staff.isEmpty else { return athletes.joined(separator: "\n") }
+        return (athletes + ["Betreuer:innen:"] + staff).joined(separator: "\n")
+    }
+
+    /// City with a foreign country appended, else the venue name.
+    static func place(of event: SportEvent) -> String {
+        let city = event.cityWithCountry.trimmingCharacters(in: .whitespaces)
+        return city.isEmpty ? event.location.trimmingCharacters(in: .whitespaces) : city
     }
 
     static func attendeesText(athletes: [String], staff: [String]) -> String {
@@ -64,7 +83,7 @@ enum ActivityOverview {
                 typeName: event.typeName.isEmpty ? "Veranstaltung" : event.typeName,
                 athletes: people.athletes, staff: people.staff,
                 notes: event.notes.trimmingCharacters(in: .whitespacesAndNewlines),
-                cost: cost(of: event, budgetEntries: budgetEntries))
+                cost: cost(of: event, budgetEntries: budgetEntries), place: place(of: event))
         }
         return rows.sorted { ($0.startDate, $0.title) < ($1.startDate, $1.title) }
     }
