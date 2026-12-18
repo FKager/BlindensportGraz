@@ -1,4 +1,4 @@
--- Run by the weekly backup (supabase-maintenance.yml) against prod: prints SQL
+-- Run by hand with psql (the weekly scripts/backup-prod.sh sends the same selects): prints SQL
 -- that re-creates the Storage buckets and the storage.objects policies
 -- (backup/storage-setup.sql). `supabase db dump` leaves the storage schema out,
 -- and a restore doesn't run the migrations that create them (code review

@@ -24,4 +24,4 @@ Since 2026-12-18 GitHub Actions run only by hand (`gh workflow run …`): Action
 - iPhone (staging app): `scripts/deploy-iphone.sh` (the `/deploy` command) builds the working tree and installs it with devicectl.
 - Web UI: `scripts/deploy-webui.sh` (unchanged).
 - Signing (`scripts/lib/signing.zsh`): the team's `.p12` files in `~/Library/Application Support/HotoWaage-signing` (shared with PersoenlichesBudget) in a temporary keychain, and the profiles named by `LOCAL_PROFILE` in project.yml ("BSG AppStore", "BSG Widgets AppStore", "BSG Share AppStore"; "BSG Staging Local", "BSG Staging Widgets Local", "BSG Staging Share Local" with the iPhone), downloaded from App Store Connect on each run. Xcode itself keeps automatic signing.
-- Still scheduled on GitHub: `supabase-maintenance.yml` (keep-alive ping and the weekly encrypted prod backup; its secrets exist only there).
+- Prod backup and keep-alive: `scripts/backup-prod.sh`, Mondays 05:17 on this Mac via launchd (`scripts/install-backup-schedule.sh`), copy on the nuc; restore: `supabase/RESTORE.md`. Nothing is scheduled on GitHub any more.
