@@ -7,7 +7,8 @@ violation not listed in accepted.txt (one "rule-id route" per line, with a
 reason as a comment). Also runs the WCAG AAA and axe best-practice rules,
 but only reports those ("report" lines): they never fail the check, so we
 can decide rule by rule which ones become requirements.
-CI: .github/workflows/webui-a11y.yml.
+Locally: scripts/a11y-audit.sh --web (also from scripts/test-local.sh web);
+by hand on GitHub: .github/workflows/webui-a11y.yml.
 
     python axe_check.py http://127.0.0.1:8080 root@example.test localroot123 [route ...]
 

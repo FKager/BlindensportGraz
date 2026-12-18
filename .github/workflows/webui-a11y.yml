@@ -5,12 +5,10 @@
 # root. Fails on findings not in webui/a11y/accepted.txt. No secrets needed.
 name: Web UI Accessibility
 
+# Only by hand (Actions → Run workflow, or gh workflow run): since 2026-12-18
+# everything is checked on the Mac with scripts/test-local.sh, to save
+# Actions minutes.
 on:
-  push:
-    branches: [main]
-    paths: ["webui/**", "supabase/**", ".github/workflows/webui-a11y.yml"]
-  pull_request:
-    paths: ["webui/**", "supabase/**", ".github/workflows/webui-a11y.yml"]
   workflow_dispatch:
 
 permissions:

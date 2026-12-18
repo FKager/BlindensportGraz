@@ -1,33 +1,25 @@
 ---
-description: Deploy BlindensportGraz to the iPhone via the self-hosted GitHub Actions workflow (never local Xcode/devicectl)
+description: Deploy BlindensportGraz to the iPhone with scripts/deploy-iphone.sh (local build, temporary signing keychain; no GitHub Actions)
 ---
 
-Deploy the staging app ("BSG Staging", next to the TestFlight app) to "iPhone von Franz" using the **`iOS Device Deploy`** GitHub Actions workflow
-(`.github/workflows/ios-device-deploy.yml`), which runs on the self-hosted runner
-registered on this same Mac. This is the user's explicitly preferred deploy path —
-do NOT build/install locally via Xcode's Run action, raw `xcodebuild`, or
-`xcrun devicectl device install/process launch` as a substitute: Xcode's Cmd+R can
-silently fail to reach the device, and sandboxed `xcodebuild` hits
-`errSecInternalComponent` codesigning failures. The workflow's ephemeral CI keychain avoids both.
+Install the staging app ("BSG Staging", Debug configuration, staging Supabase;
+it sits next to the TestFlight app) on "iPhone von Franz" with
+**`scripts/deploy-iphone.sh`**. Since 2026-12-18 nothing runs on GitHub Actions:
+the script builds this working tree on the Mac, signs it with the team's
+development `.p12` in a temporary keychain (scripts/lib/signing.zsh, so no
+errSecInternalComponent from the login keychain) and installs and launches it
+with `xcrun devicectl`. Don't use Xcode's Run button instead: it can fail to
+reach the device without saying so.
 
 Steps:
 
-1. `git status` — if there are uncommitted changes, STOP and tell the user to
-   commit first. Do not auto-commit (only commit when explicitly asked).
-2. Make sure what you want on the phone is pushed, then start the run. The
-   workflow is manual only: a push never deploys, because the
-   Debug build talks to staging and would replace the TestFlight app. For
-   `main`: `gh workflow run "iOS Device Deploy"`. For a branch:
-   `gh workflow run "iOS Device Deploy" --ref <branch>`. Start it once.
-3. Find the run that just started and watch it to completion:
-   `gh run list --workflow "iOS Device Deploy" --limit 1`
-   `gh run watch <run-id> --exit-status`
-   (Give the run a few seconds to register in the run list before querying —
-   it's not instantaneous.)
-4. Report pass/fail to the user. On failure, pull the failing step's log
-   (`gh run view <run-id> --log-failed`) and summarize the actual error —
-   don't just say "it failed."
+1. Make sure the working tree holds what should go on the phone. Uncommitted
+   app changes are built too (the script says so); that is fine for trying
+   something out. Don't commit unless asked.
+2. Run `scripts/deploy-iphone.sh` (takes a few minutes; give the Bash call a
+   long timeout or run it in the background).
+3. Report the result. On failure, read the log file the script names and
+   summarise the actual error. A locked phone fails the build or the launch:
+   ask the user to unlock it and run again.
 
-If `gh run watch` shows the job stuck in "queued" for more than a minute or two,
-the self-hosted runner's launchd service may be down — check with
-`launchctl list | grep actions.runner` before assuming a workflow problem.
+Releases to TestFlight are a different thing: `scripts/release-testflight.sh`.

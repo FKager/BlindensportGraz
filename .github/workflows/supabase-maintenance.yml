@@ -45,7 +45,9 @@ jobs:
               -H "apikey: $3" -H "Content-Type: application/json" -d '{}'
             echo "  ← $1 ok"
           }
-          ping staging "$STAGING_URL" "$STAGING_KEY"
+          # Staging is paused since 2026-12-08 (its free-plan slot went to
+          # another project): a warning, so production is still pinged.
+          ping staging "$STAGING_URL" "$STAGING_KEY" || echo "::warning::staging not reachable (paused?)"
           ping production "$PROD_URL" "$PROD_KEY"
 
   backup:

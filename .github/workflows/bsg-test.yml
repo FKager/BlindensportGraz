@@ -3,12 +3,10 @@
 # script bsg.bat is also run for real.
 name: bsg Tests
 
+# Only by hand (Actions → Run workflow, or gh workflow run): since 2026-12-18
+# everything is checked on the Mac with scripts/test-local.sh, to save
+# Actions minutes.
 on:
-  push:
-    branches: [main]
-    paths: ["cli/**", ".gitattributes", ".github/workflows/bsg-test.yml"]
-  pull_request:
-    paths: ["cli/**", ".gitattributes", ".github/workflows/bsg-test.yml"]
   workflow_dispatch:
 
 permissions:
