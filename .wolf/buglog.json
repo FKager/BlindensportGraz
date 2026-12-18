@@ -11392,6 +11392,23 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-06T07:00:00+01:00"
+    },
+    {
+      "id": "bug-676",
+      "timestamp": "2026-12-18T18:30:00+01:00",
+      "error_message": "a11y-audit web: sample data failed: ERROR: relation \"public.teams\" does not exist",
+      "file": "scripts/a11y-audit.sh",
+      "root_cause": "audit_web picked the first running supabase_db_* container; another project's local Supabase (supabase_db_persoenlichesbudget) was running and sorted first",
+      "fix": "use supabase_db_<project_id from supabase/config.toml>, fail with a clear message if it isn't running",
+      "tags": [
+        "a11y-audit",
+        "supabase",
+        "docker",
+        "web"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-18T18:30:00+01:00"
     }
   ]
 }

@@ -173,6 +173,9 @@ struct EventDetailView: View {
                 }
             }
 
+            // Invitation, Teilnehmerliste and other files (user request 2026-12-18).
+            EventDocumentsSection(event: event, currentUser: currentUser)
+
             Section(heading: "Teilnehmer (\(event.participations.count))") {
                 if event.participations.isEmpty {
                     Text("Noch keine Teilnehmer")

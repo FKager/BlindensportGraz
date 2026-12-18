@@ -60,7 +60,7 @@ nonisolated enum TournamentInvitationError: LocalizedError {
         case .fileTooLarge:
             return "Die Datei ist zu groß zum Einlesen (höchstens 50 MB)."
         case .unsupportedFileType:
-            return "Dieser Dateityp wird nicht unterstützt. Bitte Text, Word (.doc oder .docx) oder PDF verwenden."
+            return "Dieser Dateityp wird nicht unterstützt. Bitte Text, Word (.doc oder .docx), Excel (.xlsx) oder PDF verwenden."
         case .couldNotReadFile:
             return "Die Datei konnte nicht gelesen werden."
         case .passwordProtected:
@@ -111,6 +111,15 @@ nonisolated enum TournamentInvitationImporter {
     @concurrent
     static func draft(fromFileAt url: URL,
                       eventTypes: [(name: String, behavior: EventType.Behavior)]? = nil) async throws -> TournamentDraft {
+        let file = try await read(fileAt: url)
+        return await draft(fromText: file.text, fileName: url.lastPathComponent, fileData: file.data,
+                           eventTypes: eventTypes)
+    }
+
+    /// The file's text and bytes, read once: a shared file is then taken
+    /// for a Teilnehmerliste or an invitation (ParticipantListImporter).
+    @concurrent
+    static func read(fileAt url: URL) async throws -> (text: String, data: Data?) {
         let didAccess = url.startAccessingSecurityScopedResource()
         defer { if didAccess { url.stopAccessingSecurityScopedResource() } }
         if let size = try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize, size > maxFileBytes {
@@ -120,14 +129,21 @@ nonisolated enum TournamentInvitationImporter {
         guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             throw TournamentInvitationError.emptyDocument
         }
+        return (text, try? Data(contentsOf: url))
+    }
+
+    /// The draft for an already read invitation, keeping the file to save
+    /// it as the new event's first document.
+    static func draft(fromText text: String, fileName: String, fileData: Data?,
+                      eventTypes: [(name: String, behavior: EventType.Behavior)]?) async -> TournamentDraft {
         var result = await draft(fromText: text)
         if let eventTypes {
             let detected = InvitationEventTypeDetector.detect(title: result.title, text: text, types: eventTypes)
             result.eventType = detected.typeName
             result.behavior = detected.behavior
         }
-        result.sourceFileName = url.lastPathComponent
-        result.sourceFileData = try? Data(contentsOf: url)
+        result.sourceFileName = fileName
+        result.sourceFileData = fileData
         return result
     }
 
@@ -152,6 +168,15 @@ nonisolated enum TournamentInvitationImporter {
             return try extractDocxText(from: url, maxBytes: maxDocumentXMLBytes)
         case "doc":
             return try extractDocText(from: url)
+        case "xlsx":
+            // A shared Teilnehmerliste is often an Excel file.
+            do {
+                return try XLSXTextExtractor.text(fromFileAt: url, maxBytes: maxDocumentXMLBytes)
+            } catch XLSXTextExtractor.ExtractionError.tooLarge {
+                throw TournamentInvitationError.fileTooLarge
+            } catch {
+                throw TournamentInvitationError.couldNotReadFile
+            }
         default:
             throw TournamentInvitationError.unsupportedFileType
         }

@@ -6,6 +6,22 @@ import SwiftData
 /// sites. Every other `*Service` in this app follows this exact shape.
 @MainActor
 enum TeamService {
+    /// The standing team "Blindensport Graz" that people added straight to a
+    /// training's or tournament's Anwesenheit join (AddNewEventMemberView,
+    /// shared Teilnehmerliste); created here if this device hasn't synced
+    /// it yet (it is one of `Team.defaultTeams`).
+    static let catchAllTeamName = "Blindensport Graz"
+
+    static func catchAllTeam(in teams: [Team], modelContext: ModelContext) -> Team {
+        if let existing = teams.first(where: { $0.name.caseInsensitiveCompare(catchAllTeamName) == .orderedSame }) {
+            return existing
+        }
+        let team = Team(name: catchAllTeamName, sport: "Sonstige")
+        modelContext.insert(team)
+        save(team, modelContext: modelContext)
+        return team
+    }
+
     @discardableResult
     static func save(_ team: Team, modelContext: ModelContext) -> Bool {
         PersistenceService.saveAndPush(modelContext: modelContext, modelName: "Team",

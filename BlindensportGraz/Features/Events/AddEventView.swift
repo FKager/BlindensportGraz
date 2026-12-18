@@ -62,14 +62,30 @@ struct AddEventView: View {
         _selectedMemberIDs = State(initialValue: draft.memberIDs)
     }
 
+    /// The imported invitation file, kept as the event's first document on
+    /// save, like the tournament form does (user request 2026-12-18).
+    private var invitationFile: (name: String, data: Data)? {
+        guard let baseDraft, let data = baseDraft.sourceFileData else { return nil }
+        return (baseDraft.sourceFileName, data)
+    }
+
+    private var canAttachInvitation: Bool { currentUser?.can(.eventsManage) == true }
+
+    /// Why the imported invitation won't be kept as a document; shown before saving.
+    private var invitationProblem: String? {
+        guard let invitationFile else { return nil }
+        return TournamentInvitation.attachmentProblem(fileName: invitationFile.name, size: invitationFile.data.count)
+    }
+
     var body: some View {
         NavigationStack {
             Form {
                 FormTitleHeader(title: "Neues Event")
-                if let baseDraft, baseDraft.sourceFileData != nil {
+                if let invitationFile, canAttachInvitation, let invitationProblem {
                     Section {
-                        Label("Die Einladung „\(baseDraft.sourceFileName)“ wird nur bei Turnieren als Dokument gespeichert.",
-                              systemImage: "info.circle")
+                        Label("Die Einladung „\(invitationFile.name)“ wird nicht als Dokument gespeichert: \(invitationProblem)",
+                              systemImage: "exclamationmark.triangle")
+                            .foregroundStyle(Theme.Palette.warning)
                     }
                 }
                 Section(heading: "Event") {
@@ -225,6 +241,14 @@ struct AddEventView: View {
              modelContext.insert(membership)
              EventMembershipService.save(membership, modelContext: modelContext)
          }
+        // Keep the imported Einladung as the event's first document
+        // (uploading needs events.manage).
+        if let invitationFile, canAttachInvitation, invitationProblem == nil {
+            TournamentInvitationService.add(to: event, data: invitationFile.data,
+                                            fileName: invitationFile.name,
+                                            uploadedBy: currentUser?.id.uuidString ?? "",
+                                            modelContext: modelContext)
+        }
         dismiss()
     }
 }

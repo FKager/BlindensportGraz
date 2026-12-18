@@ -2,12 +2,12 @@ import SwiftUI
 import SwiftData
 import QuickLook
 
-/// "Dokumente" of a tournament (invitation, schedule, results …): every
-/// approved account opens them (Quick Look); events.manage adds several at
-/// once and deletes them. Shown in TournamentDetailView in both the
-/// read-only and the editing mode.
-struct TournamentDocumentsSection: View {
-    let tournament: Tournament
+/// "Dokumente" of a tournament or event (invitation, schedule, results,
+/// Teilnehmerliste …): every approved account opens them (Quick Look);
+/// events.manage adds several at once and deletes them. Shown in
+/// TournamentDetailView and EventDetailView, read-only and editing.
+struct EventDocumentsSection: View {
+    let event: SportEvent
     let currentUser: User?
     @Environment(\.modelContext) private var modelContext
     @Query private var allDocuments: [TournamentInvitation]
@@ -18,7 +18,7 @@ struct TournamentDocumentsSection: View {
     @State private var errorMessage: String?
 
     private var documents: [TournamentInvitation] {
-        TournamentInvitationService.documents(for: tournament, in: allDocuments)
+        TournamentInvitationService.documents(for: event, in: allDocuments)
     }
 
     private var canManage: Bool {
@@ -63,7 +63,7 @@ struct TournamentDocumentsSection: View {
                 SectionHeading("Dokumente (\(documents.count))")
             } footer: {
                 if canManage {
-                    Text("Zum Beispiel Einladung, Spielplan oder Ergebnisse — PDF, Word, Excel, Text oder Bild, bis 15 MB. Für alle freigeschalteten Mitglieder sichtbar.")
+                    Text("Zum Beispiel Einladung, Spielplan, Ergebnisse oder Teilnehmerliste — PDF, Word, Excel, Text oder Bild, bis 15 MB. Für alle freigeschalteten Mitglieder sichtbar.")
                         .foregroundStyle(Theme.Palette.secondary)
                 }
             }
@@ -128,7 +128,7 @@ struct TournamentDocumentsSection: View {
                 problems.append("\(name): \(problem)")
                 continue
             }
-            TournamentInvitationService.add(to: tournament, data: data, fileName: name,
+            TournamentInvitationService.add(to: event, data: data, fileName: name,
                                             uploadedBy: currentUser?.id.uuidString ?? "",
                                             modelContext: modelContext)
         }

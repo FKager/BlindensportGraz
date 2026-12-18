@@ -36,6 +36,10 @@ struct TournamentInvitationImportView: View {
     @State private var draft: TournamentDraft?
     @State private var errorMessage: String?
     @State private var didStartSharedImport = false
+    /// A shared file taken for a Teilnehmerliste (user request 2026-12-18),
+    /// and its text, kept to read it as an invitation after all.
+    @State private var participantList: ParticipantList?
+    @State private var sharedText: String?
     @Query private var eventTypes: [EventType]
 
     /// A shared file may be for any event (user request 2026-12-04); the
@@ -43,7 +47,10 @@ struct TournamentInvitationImportView: View {
     private var isShared: Bool { sharedFileURL != nil }
 
     var body: some View {
-        if let draft {
+        if let participantList {
+            ParticipantListImportView(list: participantList, currentUser: currentUser,
+                                      onUseAsInvitation: { useListAsInvitation() })
+        } else if let draft {
             // A shared invitation opens the form for its detected kind;
             // picking a type of the other kind there swaps the form,
             // keeping what was entered.
@@ -64,14 +71,14 @@ struct TournamentInvitationImportView: View {
                          : kind == .event ? "Event aus Einladung erstellen" : "Turnier aus Einladung erstellen")
                         .font(.title3.bold())
                     Text(isShared
-                         ? "Art der Veranstaltung, Titel, Sportart, Ort und Zeitraum werden automatisch erkannt und können danach noch angepasst werden."
+                         ? "Einladung oder Teilnehmerliste? Das wird erkannt. Bei einer Einladung werden Art der Veranstaltung, Titel, Sportart, Ort und Zeitraum ausgefüllt und können danach noch angepasst werden."
                          : "Wähle eine Einladung als Text-, Word- (.doc, .docx) oder PDF-Datei. Titel, Sportart, Ort und Zeitraum werden automatisch ausgefüllt und können danach noch angepasst werden.")
                         .font(.subheadline)
                         .foregroundStyle(Theme.Palette.secondary)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal)
                     if isProcessing {
-                        ProgressView("Analysiere Einladung …")
+                        ProgressView(isShared ? "Analysiere Datei …" : "Analysiere Einladung …")
                             .padding(.top)
                     } else {
                         Button {
@@ -127,14 +134,31 @@ struct TournamentInvitationImportView: View {
             do {
                 let allTypes = CatalogOptions.eventTypes(from: eventTypes)
                 let isSharedFile = url == sharedFileURL
+                if isSharedFile {
+                    // A shared file may be a Teilnehmerliste instead of an invitation.
+                    let file = try await TournamentInvitationImporter.read(fileAt: url)
+                    let name = url.lastPathComponent
+                    ShareExtensionBridge.cleanup(url)
+                    if ParticipantListImporter.looksLikeList(text: file.text, fileName: name) {
+                        let list = await ParticipantListImporter.list(fromText: file.text, fileName: name, fileData: file.data)
+                        sharedText = file.text
+                        isProcessing = false
+                        participantList = list
+                    } else {
+                        let extracted = await TournamentInvitationImporter.draft(
+                            fromText: file.text, fileName: name, fileData: file.data, eventTypes: allTypes)
+                        isProcessing = false
+                        draft = extracted
+                    }
+                    return
+                }
                 // From the Events tab: an event, with the best-fitting event type.
-                let types = isSharedFile ? allTypes : kind == .event ? allTypes.filter { $0.behavior == .event } : nil
+                let types = kind == .event ? allTypes.filter { $0.behavior == .event } : nil
                 var extracted = try await TournamentInvitationImporter.draft(fromFileAt: url, eventTypes: types)
-                if !isSharedFile, kind == .event, extracted.behavior != .event {
+                if kind == .event, extracted.behavior != .event {
                     extracted.behavior = .event
                     extracted.eventType = ""
                 }
-                if url == sharedFileURL { ShareExtensionBridge.cleanup(url) }
                 isProcessing = false
                 draft = extracted
             } catch {
@@ -142,6 +166,18 @@ struct TournamentInvitationImportView: View {
                 isProcessing = false
                 errorMessage = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
             }
+        }
+    }
+
+    /// The shared file was taken for a Teilnehmerliste but is an invitation.
+    private func useListAsInvitation() {
+        guard let list = participantList, let text = sharedText else { return }
+        let allTypes = CatalogOptions.eventTypes(from: eventTypes)
+        Task {
+            let extracted = await TournamentInvitationImporter.draft(
+                fromText: text, fileName: list.fileName, fileData: list.fileData, eventTypes: allTypes)
+            participantList = nil
+            draft = extracted
         }
     }
 }

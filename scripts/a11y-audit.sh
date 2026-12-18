@@ -211,7 +211,12 @@ audit_web() {
             supabase start -x studio,imgproxy,logflare,vector,supavisor,realtime,edge-runtime,postgres-meta,mailpit >/dev/null \
             || { echo "web: local Supabase did not start" >> "$FINDINGS"; return 1; }
     fi
-    local db; db=$(docker ps --format '{{.Names}}' | grep '^supabase_db_' | head -1)
+    # This project's database: another project's local Supabase may run too
+    # (its container sorted first and got the sample data, 2026-12-18).
+    local project; project=$(sed -n 's/^project_id = "\(.*\)"/\1/p' supabase/config.toml | head -1)
+    local db="supabase_db_$project"
+    docker ps --format '{{.Names}}' | grep -qx "$db" \
+        || { echo "web: local Supabase container $db is not running" >> "$FINDINGS"; return 1; }
     if [ -z "$(docker exec "$db" psql -U postgres -tAc "select 1 from auth.users where email='root@example.test'" 2>/dev/null)" ]; then
         echo "web: local Supabase has no seed root (root@example.test); run 'supabase db reset' (wipes local data)" >> "$FINDINGS"
         return 1
