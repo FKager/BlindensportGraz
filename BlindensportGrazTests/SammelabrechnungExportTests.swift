@@ -302,11 +302,11 @@ final class SammelabrechnungExportTests: XCTestCase {
         let tournament = Tournament(title: "Alpen/Cup", sport: "Torball", location: "Graz",
                                     startDate: .now, endDate: .now)
         let invitation = TournamentInvitation(fileData: Data("%PDF-1.4 test".utf8), fileName: "Einladung.pdf",
-                                              contentType: "application/pdf", tournament: tournament)
+                                              contentType: "application/pdf", event: tournament)
         let schedule = TournamentInvitation(fileData: Data("xlsx".utf8), fileName: "Spiel/plan.xlsx",
-                                            contentType: "", tournament: tournament)
+                                            contentType: "", event: tournament)
         let again = TournamentInvitation(fileData: Data("%PDF-1.4 other".utf8), fileName: "einladung.PDF",
-                                         contentType: "application/pdf", tournament: tournament)
+                                         contentType: "application/pdf", event: tournament)
         let attachments = [invitation, schedule, again].map(SammelabrechnungExporter.Attachment.document)
 
         let url = try SammelabrechnungExporter.export(kostZ: nil, praeSummaries: [], documents: attachments)

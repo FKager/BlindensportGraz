@@ -30,7 +30,7 @@ import java.util.function.Supplier;
 import static it.a11y.blindensport.webui.members.Dates.CLUB_ZONE;
 
 /**
- * A tournament's documents (invitation, schedule, results …): download,
+ * A tournament's or event's documents (invitation, schedule, results, Teilnehmerliste …): download,
  * add several at once, delete. The same documents the app shows under
  * "Dokumente"; every approved account can read them there.
  */

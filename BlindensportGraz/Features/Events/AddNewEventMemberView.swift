@@ -35,7 +35,7 @@ struct AddNewEventMemberView: View {
     @State private var role: MembershipRole = .player
     @State private var praeAmount = 0
 
-    static let catchAllTeamName = "Blindensport Graz"
+    static let catchAllTeamName = TeamService.catchAllTeamName
 
     private var canSave: Bool {
         !firstName.trimmingCharacters(in: .whitespaces).isEmpty
@@ -95,18 +95,7 @@ struct AddNewEventMemberView: View {
     }
 
     private func addMember() {
-        let catchAllTeam: Team
-        if let existing = allTeams.first(where: { $0.name.caseInsensitiveCompare(Self.catchAllTeamName) == .orderedSame }) {
-            catchAllTeam = existing
-        } else {
-            // Safety net in case this device hasn't synced/run
-            // ensureDefaultTeams yet — the team should normally already
-            // exist via Team.defaultTeams.
-            let team = Team(name: Self.catchAllTeamName, sport: "Sonstige")
-            modelContext.insert(team)
-            TeamService.save(team, modelContext: modelContext)
-            catchAllTeam = team
-        }
+        let catchAllTeam = TeamService.catchAllTeam(in: allTeams, modelContext: modelContext)
 
         let member = Member(firstName: firstName.trimmingCharacters(in: .whitespaces),
                             lastName: lastName.trimmingCharacters(in: .whitespaces),

@@ -41,6 +41,20 @@ final class FormsAccessibilityAuditUITests: XCTestCase {
         try auditForm(titled: "Neues Turnier")
     }
 
+    /// A Teilnehmerliste shared from another app (UITestMode puts it in the share inbox).
+    func testSharedParticipantList() throws {
+        app.terminate()
+        app.launchArguments.append("-ui-testing-shared-list")
+        app.launch()
+        XCTAssertTrue(app.staticTexts["Max Muster"].firstMatch.waitForExistence(timeout: 15), "the list's names are shown")
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@",
+                                                       "Vereinsfeier", "Vereinsfeier")).firstMatch.exists,
+                      "the event named in the list is suggested")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Neu – wird angelegt"))
+                        .firstMatch.exists, "Ida Neu is not in the roster yet")
+        try auditForm(titled: "Teilnehmerliste")
+    }
+
     func testNewEvent() throws {
         app.tabBars.buttons["Events"].tap()
         app.buttons["Event hinzufügen"].firstMatch.tap()

@@ -47,12 +47,16 @@ BlindensportGraz/Features/Budget/           ios:SignedInAccessibilityAuditUITest
 BlindensportGraz/Features/Catalog/          ios:FormsAccessibilityAuditUITests/testNewTraining ios:FormsAccessibilityAuditUITests/testNewTournament ios:FormsAccessibilityAuditUITests/testNewEvent
 BlindensportGraz/Features/Dashboard/        ios:SignedInAccessibilityAuditUITests/testDashboard ios:AccessibilityAuditUITests/testOverview ios:AccessibilityAuditUITests/testEmptyOverview
 BlindensportGraz/Features/Events/           ios:SignedInAccessibilityAuditUITests/testEvents ios:EditScreensAccessibilityAuditUITests/testEditEvent ios:FormsAccessibilityAuditUITests/testNewEvent
+BlindensportGraz/Features/Events/ParticipantList ios:FormsAccessibilityAuditUITests/testSharedParticipantList
+BlindensportGraz/Features/Events/EventDocumentsSection.swift ios:EditScreensAccessibilityAuditUITests/testEditEvent ios:SignedInAccessibilityAuditUITests/testTournamentDetail
 BlindensportGraz/Features/Members/          ios:EditScreensAccessibilityAuditUITests/testMember ios:FormsAccessibilityAuditUITests/testNewMember
 BlindensportGraz/Features/Reports/          none
 BlindensportGraz/Features/Reports/ReportPrintButton.swift ios:SignedInAccessibilityAuditUITests/testTrainingDetail ios:SignedInAccessibilityAuditUITests/testTournamentDetail
 BlindensportGraz/Features/Schedule/         ios:SignedInAccessibilityAuditUITests/testDashboard ios:SignedInAccessibilityAuditUITests/testEvents ios:SignedInAccessibilityAuditUITests/testTournaments ios:SignedInAccessibilityAuditUITests/testTrainings ios:AccessibilityAuditUITests/testOverview
 BlindensportGraz/Features/Teams/            ios:SignedInAccessibilityAuditUITests/testClub ios:EditScreensAccessibilityAuditUITests/testTeam ios:FormsAccessibilityAuditUITests/testNewTeam
 BlindensportGraz/Features/Teams/TeamImportExport.swift none
+BlindensportGraz/Features/Tournaments/XLSXTextExtractor.swift none
+BlindensportGraz/Features/Tournaments/TournamentInvitationImportView.swift ios:FormsAccessibilityAuditUITests/testSharedParticipantList
 BlindensportGraz/Features/Tournaments/      ios:SignedInAccessibilityAuditUITests/testTournaments ios:SignedInAccessibilityAuditUITests/testTournamentDetail ios:EditScreensAccessibilityAuditUITests/testEditTournament ios:FormsAccessibilityAuditUITests/testNewTournament
 BlindensportGraz/Features/Trainings/        ios:SignedInAccessibilityAuditUITests/testTrainings ios:SignedInAccessibilityAuditUITests/testTrainingDetail ios:EditScreensAccessibilityAuditUITests/testEditTraining ios:FormsAccessibilityAuditUITests/testNewTraining
 BlindensportGraz/Features/Welcome/          ios:AccessibilityAuditUITests/testOverview

@@ -630,10 +630,11 @@ extension SupabaseSync {
                                 descriptor.fetchLimit = 1
                                 return (try? modelContext.fetch(descriptor).first) != nil
                             }) { row, data in
-            let tournament = row.tournamentID.flatMap { findEvent($0, modelContext: modelContext) as? Tournament }
+            // `tournament_id` points to any event (events table), not only tournaments.
+            let event = row.tournamentID.flatMap { findEvent($0, modelContext: modelContext) }
             modelContext.insert(TournamentInvitation(id: row.id, fileData: data, fileName: row.fileName,
                                                      contentType: row.contentType, uploadedBy: row.uploadedBy,
-                                                     uploadedAt: row.uploadedAt, tournament: tournament))
+                                                     uploadedAt: row.uploadedAt, event: event))
         }
     }
 

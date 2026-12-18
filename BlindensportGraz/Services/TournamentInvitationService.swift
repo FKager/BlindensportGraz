@@ -1,23 +1,23 @@
 import Foundation
 import SwiftData
 
-/// A tournament's documents (`TournamentInvitation`): any number per
-/// tournament, oldest first.
+/// An event's or tournament's documents (`TournamentInvitation`): any
+/// number per event, oldest first.
 @MainActor
 enum TournamentInvitationService {
-    /// The tournament's documents, in upload order.
-    static func documents(for tournament: Tournament, in documents: [TournamentInvitation]) -> [TournamentInvitation] {
-        documents.filter { $0.tournament?.id == tournament.id }
+    /// The event's documents, in upload order.
+    static func documents(for event: SportEvent, in documents: [TournamentInvitation]) -> [TournamentInvitation] {
+        documents.filter { $0.owner?.id == event.id }
             .sorted { ($0.uploadedAt, $0.fileName) < ($1.uploadedAt, $1.fileName) }
     }
 
-    /// Adds `data` as another document of the tournament.
+    /// Adds `data` as another document of the event.
     @discardableResult
-    static func add(to tournament: Tournament, data: Data, fileName: String, uploadedBy: String,
+    static func add(to event: SportEvent, data: Data, fileName: String, uploadedBy: String,
                     modelContext: ModelContext) -> TournamentInvitation? {
         let document = TournamentInvitation(fileData: data, fileName: fileName,
                                             contentType: TournamentInvitation.contentType(forFileName: fileName),
-                                            uploadedBy: uploadedBy, tournament: tournament)
+                                            uploadedBy: uploadedBy, event: event)
         modelContext.insert(document)
         return save(document, modelContext: modelContext) ? document : nil
     }

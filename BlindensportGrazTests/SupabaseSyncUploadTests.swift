@@ -38,7 +38,7 @@ final class SupabaseSyncUploadTests: XCTestCase {
     func testDocumentUploadKeepsItsContentType() throws {
         let document = TournamentInvitation(id: UUID(), fileData: Data([1]), fileName: "Ausschreibung.pdf",
                                             contentType: "application/pdf", uploadedBy: "u",
-                                            uploadedAt: .now, tournament: nil)
+                                            uploadedAt: .now, event: nil)
         let row = TournamentInvitationDBRow(document)
 
         let target = try SupabaseSync.fileTarget(table: "tournament_invitations", payload: SupabaseSync.payload(row))

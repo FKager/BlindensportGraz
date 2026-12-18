@@ -70,6 +70,7 @@
 		2740B60C507B1D38C48E7EA8 /* WordDocLong.doc in Resources */ = {isa = PBXBuildFile; fileRef = 718CB83FC9C75513093F42B6 /* WordDocLong.doc */; };
 		27A5313FC0CE9C3D5FEE3240 /* ShareExtensionBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC6F7109DFD273AD58AE759F /* ShareExtensionBridge.swift */; };
 		282C31A490E80F4BD143D6F8 /* SupabaseRows.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEE968A010D70335178289A2 /* SupabaseRows.swift */; };
+		28D8ABE83E243A0CA18371A5 /* EventDocumentsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = F46FE9E0B5521051238B5DBC /* EventDocumentsSection.swift */; };
 		2933459E981C45EB4E8D2102 /* AuthErrorMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE22047A64D6E52E2923D73D /* AuthErrorMessage.swift */; };
 		29E3075C16CD9B6CA0A9386C /* MemberListSectionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B5AD6FC72AFA40C52705EDD /* MemberListSectionsTests.swift */; };
 		2A92D22E50234614F3E82909 /* TrainingsfrequenzlisteExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B00497C8738BBC4FD0BBDB0 /* TrainingsfrequenzlisteExport.swift */; };
@@ -95,10 +96,12 @@
 		37E2EA5D7AE268204608DDF0 /* SupabaseRowsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76F901CD3511953F34FCF80B /* SupabaseRowsTests.swift */; };
 		37F1DF95D4CB60E898F71617 /* ImageProcessing.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9C1E51941A32D106EEE8D36 /* ImageProcessing.swift */; };
 		3825639C3A156658022CE184 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8044FEE85B859066AD1FA7B3 /* DashboardView.swift */; };
+		38A2C7465474C687A8E043EA /* ParticipantListImportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F142BAF08B18BA97703DBB7 /* ParticipantListImportTests.swift */; };
 		3AB146C9AA3E2B0778438108 /* MemberMembershipRequestTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD1B40457372FFF65FECE717 /* MemberMembershipRequestTests.swift */; };
 		3AD318ADF6EC2DE64410E668 /* PendingPush.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45BAA8A422CADB1AA7BC86F3 /* PendingPush.swift */; };
 		3B1ED369B4F77D1185E7465C /* VereinSplitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAA86993B03D3A65AC54EA95 /* VereinSplitView.swift */; };
 		3C0524D4FA78A7F3DD66ADAA /* EventParticipationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C40647222CF05835E56953CE /* EventParticipationService.swift */; };
+		3CB3D68F1499D8717903BA8C /* ParticipantListImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E98058979C2A9CCD70ABFC13 /* ParticipantListImportView.swift */; };
 		3CD3B116226542DF0C0B2151 /* ExpenseReceiptViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87347F71F4586B1D821950BC /* ExpenseReceiptViews.swift */; };
 		3DE71EBEAED43B8D7FF89075 /* PraeTournamentCalculationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FB383F3BC0A1D8C7B7FA04B /* PraeTournamentCalculationView.swift */; };
 		3FA99729C6C74C8747846A77 /* PraeCalculationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0D951545EA6796C5DC60E77 /* PraeCalculationView.swift */; };
@@ -124,7 +127,6 @@
 		54A7CAEB41B9F4A657AB997A /* InvitationFieldHints.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DBE9E978448F54879DCBF4D /* InvitationFieldHints.swift */; };
 		54B96DAE782D6F2441003EB8 /* AddBudgetEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08FB88F61BE53F87D1330FB9 /* AddBudgetEntryView.swift */; };
 		574DDEA95A9E353B1A1483CD /* ExpenseReceipt.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5ADD378FB31F74853840619 /* ExpenseReceipt.swift */; };
-		57779EF10DAB9A4DB166143C /* TournamentDocumentsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6145424A42BDBBDB6CCC4A46 /* TournamentDocumentsSection.swift */; };
 		58A58D3AB214EFE913FC2657 /* UITestMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF2E7993BD0381800C6FF72A /* UITestMode.swift */; };
 		5932D6398ED70EA45605B3BC /* SportEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 537C87CD84520447D0B9F129 /* SportEvent.swift */; };
 		5A108B40650862BFFD69E301 /* CatalogEntryForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = E67DC29FB60D9C1515D9E13F /* CatalogEntryForm.swift */; };
@@ -184,6 +186,7 @@
 		832C494398E100BF8B54A864 /* ClubSport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74FA3BFCC3230A309B131758 /* ClubSport.swift */; };
 		8527EF3FB8E15A3474DF86F8 /* TournamentService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 367DA106639883E3F748E3D6 /* TournamentService.swift */; };
 		85640CC8B2B6A9C5A871B58C /* SyncStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0E1E022BE99A8781F89965 /* SyncStateTests.swift */; };
+		86A95F9D46245052D7589BD8 /* ParticipantListImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = C62CB1EF9D5621997EEBAF95 /* ParticipantListImport.swift */; };
 		86D59DC5AB18C55DB26EA5F6 /* TournamentsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71CBA5F9BE21580AD91587F /* TournamentsListView.swift */; };
 		871918339C280B58E2B3E039 /* OutboxStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C91317FB32217CDECAB1FA6 /* OutboxStore.swift */; };
 		878AB6D535553CD35F4DB897 /* PRAE_Formular.xlsx in Resources */ = {isa = PBXBuildFile; fileRef = 129E446EA7EDEDC595D1B4B8 /* PRAE_Formular.xlsx */; };
@@ -201,6 +204,7 @@
 		8E8128D3B8EA04A9DF089213 /* TrainingsfrequenzlisteCalculation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C318461C690D6B5CB14392C6 /* TrainingsfrequenzlisteCalculation.swift */; };
 		8F6A072CC00C22A0BBFC43EA /* TeilnehmerlisteFixtureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9C377C5F2B89215394A5DDA /* TeilnehmerlisteFixtureTests.swift */; };
 		9021BDD8FFE458411C3C1FD1 /* SammelabrechnungSeasonExportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BA4CA288AD96E0CAF4B1494 /* SammelabrechnungSeasonExportTests.swift */; };
+		9062EBDE20C98F9E1CB5EE52 /* ParticipantListApply.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A77091C9991C1F27F2CBF02 /* ParticipantListApply.swift */; };
 		90E6311538A0A0C83A36DF05 /* PasswordChangeStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E06AB50A08BBCAA679DDA8B /* PasswordChangeStep.swift */; };
 		9174BA94F46095C806ACE646 /* AddTournamentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF839C4DB88DA9C0C53E04F0 /* AddTournamentView.swift */; };
 		918C19036A9D134186A838FB /* SupabaseSync+Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36EED7C075CF9AFD95F2A9F7 /* SupabaseSync+Models.swift */; };
@@ -286,6 +290,7 @@
 		C9FB315F84B1A78353EAA4F0 /* EventImagesSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92C336A2D6BCCDF7E4E76140 /* EventImagesSection.swift */; };
 		CA12F50249E90941F0980170 /* ProfilePhotoSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E908F864CC225DA87D3F08A /* ProfilePhotoSection.swift */; };
 		CCCDA4CC00ABF3FB2EFA477D /* MyMemberView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCB5C08892B662A58A1035C8 /* MyMemberView.swift */; };
+		CCF50A88F716165B15B0F9B7 /* XLSXTextExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = D337A889F52E2F5E9E3D97ED /* XLSXTextExtractor.swift */; };
 		CDB8599A0D0BE21E5955D2C8 /* EventRosterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A8DA73FA66128FEFF1064B9 /* EventRosterTests.swift */; };
 		CE3713E718BDA062C2F51EAD /* StackedField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E5E35646349F6C24AB7DA54 /* StackedField.swift */; };
 		CF7509FDDD6C3BC78AEB3A3E /* SammelabrechnungView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B68EBC296B68D17F0DB28B4C /* SammelabrechnungView.swift */; };
@@ -458,6 +463,7 @@
 		2D456E37C31F93AB86427577 /* TeilnehmerlisteExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeilnehmerlisteExport.swift; sourceTree = "<group>"; };
 		2D8F302DE57C58CA08FE5C47 /* SupabaseMembershipApplicationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseMembershipApplicationService.swift; sourceTree = "<group>"; };
 		2EC5EF40BACE449358C7727F /* FormTitleHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormTitleHeader.swift; sourceTree = "<group>"; };
+		2F142BAF08B18BA97703DBB7 /* ParticipantListImportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParticipantListImportTests.swift; sourceTree = "<group>"; };
 		2F85E03960AC18D4A5FADBA7 /* SportIcons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SportIcons.swift; sourceTree = "<group>"; };
 		303694D664F32C36C65AC564 /* RestrictedTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestrictedTabView.swift; sourceTree = "<group>"; };
 		3042C56E9CA19F73738987D4 /* TrainingsfrequenzlisteViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingsfrequenzlisteViews.swift; sourceTree = "<group>"; };
@@ -525,7 +531,6 @@
 		6085BB63FC6189A9E83001C6 /* SupabaseRoleService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseRoleService.swift; sourceTree = "<group>"; };
 		60A84629DC455EBA46F4FBB4 /* AppShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppShortcuts.swift; sourceTree = "<group>"; };
 		612DD174CFD1EF3663800765 /* WordDocTextExtractorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordDocTextExtractorTests.swift; sourceTree = "<group>"; };
-		6145424A42BDBBDB6CCC4A46 /* TournamentDocumentsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TournamentDocumentsSection.swift; sourceTree = "<group>"; };
 		61C91727D75C945BC188BDC8 /* SupabaseSyncPagingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseSyncPagingTests.swift; sourceTree = "<group>"; };
 		6331B50A5B060D74CC1F836D /* SearchQueryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchQueryTests.swift; sourceTree = "<group>"; };
 		641B1C22F43C506E0F15A8DE /* ExportShareButtonTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportShareButtonTests.swift; sourceTree = "<group>"; };
@@ -572,6 +577,7 @@
 		777BBD4C8C0E13489C37A305 /* NoClientRoleGrantTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoClientRoleGrantTests.swift; sourceTree = "<group>"; };
 		77E0DCABE9EFD83D0C4C1FF2 /* SupabaseSyncRetryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseSyncRetryTests.swift; sourceTree = "<group>"; };
 		77EE00D33AB2AF7A8148E8A9 /* TrainingImportExportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingImportExportTests.swift; sourceTree = "<group>"; };
+		7A77091C9991C1F27F2CBF02 /* ParticipantListApply.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParticipantListApply.swift; sourceTree = "<group>"; };
 		7AB3F0726A3B8D85C18D647F /* UserApprovalControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserApprovalControls.swift; sourceTree = "<group>"; };
 		7B00497C8738BBC4FD0BBDB0 /* TrainingsfrequenzlisteExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingsfrequenzlisteExport.swift; sourceTree = "<group>"; };
 		7B5AD6FC72AFA40C52705EDD /* MemberListSectionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemberListSectionsTests.swift; sourceTree = "<group>"; };
@@ -673,6 +679,7 @@
 		C48E0F0D47635C98925D62A7 /* ActivityOverview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityOverview.swift; sourceTree = "<group>"; };
 		C4F38CA9DD569D2F043074CD /* ModelSchema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelSchema.swift; sourceTree = "<group>"; };
 		C5ADD378FB31F74853840619 /* ExpenseReceipt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseReceipt.swift; sourceTree = "<group>"; };
+		C62CB1EF9D5621997EEBAF95 /* ParticipantListImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParticipantListImport.swift; sourceTree = "<group>"; };
 		C6746BB4B00F056909212E4D /* PraeExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PraeExport.swift; sourceTree = "<group>"; };
 		C7B3E8D57550E62577B9999D /* AttendanceRollCallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttendanceRollCallView.swift; sourceTree = "<group>"; };
 		C7FB5A52F2BDAD4F3A2BBFC8 /* PushRegistration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushRegistration.swift; sourceTree = "<group>"; };
@@ -691,6 +698,7 @@
 		D02C553D5B6ECFC59D788709 /* InvitationEventTypeDetectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvitationEventTypeDetectorTests.swift; sourceTree = "<group>"; };
 		D0D951545EA6796C5DC60E77 /* PraeCalculationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PraeCalculationView.swift; sourceTree = "<group>"; };
 		D185BC877955DE57F6351CE0 /* InvitationDateSelector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvitationDateSelector.swift; sourceTree = "<group>"; };
+		D337A889F52E2F5E9E3D97ED /* XLSXTextExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XLSXTextExtractor.swift; sourceTree = "<group>"; };
 		D338EFF67001DA0AFB208CF3 /* MemberImportExportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemberImportExportTests.swift; sourceTree = "<group>"; };
 		D373083E9B67C85D9F010961 /* ActivityOverviewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityOverviewTests.swift; sourceTree = "<group>"; };
 		D51E45E7A5DCDB652047890D /* RoleAndSportEnumTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoleAndSportEnumTests.swift; sourceTree = "<group>"; };
@@ -720,6 +728,7 @@
 		E67DC29FB60D9C1515D9E13F /* CatalogEntryForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogEntryForm.swift; sourceTree = "<group>"; };
 		E6A063A6B4B54659EA94FA51 /* TournamentInvitationLimitsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TournamentInvitationLimitsTests.swift; sourceTree = "<group>"; };
 		E80B017B10C741F640E92465 /* SectionHeading.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionHeading.swift; sourceTree = "<group>"; };
+		E98058979C2A9CCD70ABFC13 /* ParticipantListImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParticipantListImportView.swift; sourceTree = "<group>"; };
 		EA5CAD158F45F4C3F3FBF930 /* ServiceFailureSignal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceFailureSignal.swift; sourceTree = "<group>"; };
 		EB6AE1DCDE1284E26030AFA1 /* GVSCApplicationDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GVSCApplicationDocument.swift; sourceTree = "<group>"; };
 		EBBB306FFBB4CA0C154BBFD8 /* AppleSignIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleSignIn.swift; sourceTree = "<group>"; };
@@ -732,6 +741,7 @@
 		F2441D549FF70392CCDA8F5C /* RoleChangeLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoleChangeLog.swift; sourceTree = "<group>"; };
 		F3038940BF292B84D777EB7F /* MemberDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemberDetailView.swift; sourceTree = "<group>"; };
 		F37F65D2EE769602215E4E63 /* Attendance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Attendance.swift; sourceTree = "<group>"; };
+		F46FE9E0B5521051238B5DBC /* EventDocumentsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventDocumentsSection.swift; sourceTree = "<group>"; };
 		F4BC309E279E111A26539691 /* MemberDeletionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemberDeletionTests.swift; sourceTree = "<group>"; };
 		F4FD01BA581B183416312D98 /* LegacyFileCleanupTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyFileCleanupTests.swift; sourceTree = "<group>"; };
 		F535042C502CBFB57D6FB49B /* CardModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardModifier.swift; sourceTree = "<group>"; };
@@ -949,6 +959,7 @@
 				98DE70D29C7F7A50C4BA3B18 /* NextEventLookupTests.swift */,
 				777BBD4C8C0E13489C37A305 /* NoClientRoleGrantTests.swift */,
 				F87577852D9CC3C55182A9A0 /* OutboxStoreTests.swift */,
+				2F142BAF08B18BA97703DBB7 /* ParticipantListImportTests.swift */,
 				958CD5AA8FD0E2CF22CFD0F9 /* PasswordChangeStepTests.swift */,
 				DA56952FB80206E33D7960B8 /* PendingPushTests.swift */,
 				70D5136ACDC65BAB10C0F67F /* PersistenceServiceTests.swift */,
@@ -1171,13 +1182,13 @@
 				653E14E39B5610371DA0BE91 /* InvitationEventTypeDetector.swift */,
 				5DBE9E978448F54879DCBF4D /* InvitationFieldHints.swift */,
 				8942A10F2965E8E7A367AFC1 /* TournamentDetailView.swift */,
-				6145424A42BDBBDB6CCC4A46 /* TournamentDocumentsSection.swift */,
 				A89A0B9F84A201375D9BB122 /* TournamentFieldsSections.swift */,
 				34409C3585CD34D64A70038E /* TournamentInvitationImport.swift */,
 				6B8FD58472CEC14B549438AE /* TournamentInvitationImportView.swift */,
 				A705B9AEA7A9B5817719E7E4 /* TournamentRow.swift */,
 				A71CBA5F9BE21580AD91587F /* TournamentsListView.swift */,
 				EDC3FF095D4178261BC27E58 /* WordDocTextExtractor.swift */,
+				D337A889F52E2F5E9E3D97ED /* XLSXTextExtractor.swift */,
 			);
 			path = Tournaments;
 			sourceTree = "<group>";
@@ -1246,6 +1257,7 @@
 				BD6090BB0FA5857BEA663BFC /* CalendarEventExport.swift */,
 				95428BA59857D569E984163A /* EventAddressSection.swift */,
 				82D2B0CB16879F93A93EAA3E /* EventDetailView.swift */,
+				F46FE9E0B5521051238B5DBC /* EventDocumentsSection.swift */,
 				9A738DE4FB2D379F19A53128 /* EventImageGalleryView.swift */,
 				92C336A2D6BCCDF7E4E76140 /* EventImagesSection.swift */,
 				A02FDF4F9C10480BAD554F8A /* EventListAccess.swift */,
@@ -1253,6 +1265,9 @@
 				001413339F431B6D617302FD /* EventsListView.swift */,
 				19E7ED84747AEC52015385E2 /* EventTeamsPicker.swift */,
 				3673E5EE6B6DC033DFAC297A /* MemberSelectionRow.swift */,
+				7A77091C9991C1F27F2CBF02 /* ParticipantListApply.swift */,
+				C62CB1EF9D5621997EEBAF95 /* ParticipantListImport.swift */,
+				E98058979C2A9CCD70ABFC13 /* ParticipantListImportView.swift */,
 			);
 			path = Events;
 			sourceTree = "<group>";
@@ -1698,6 +1713,7 @@
 				B715B56DEBC0380D58AA4CC2 /* EmptyStateView.swift in Sources */,
 				372E496102B9C683E3033633 /* EventAddressSection.swift in Sources */,
 				35D9E1286EA524303421C498 /* EventDetailView.swift in Sources */,
+				28D8ABE83E243A0CA18371A5 /* EventDocumentsSection.swift in Sources */,
 				608DA45024EC05B0DB981FE1 /* EventImage.swift in Sources */,
 				B6AA8D2593443BDDC31365EB /* EventImageGalleryView.swift in Sources */,
 				C389C66D300785790A1A674E /* EventImageService.swift in Sources */,
@@ -1766,6 +1782,9 @@
 				94D5F6E65FBF4ADC41BE2349 /* NumberPicker.swift in Sources */,
 				1E84AA90A9CB65467B2468AC /* OptionalDatePicker.swift in Sources */,
 				871918339C280B58E2B3E039 /* OutboxStore.swift in Sources */,
+				9062EBDE20C98F9E1CB5EE52 /* ParticipantListApply.swift in Sources */,
+				86A95F9D46245052D7589BD8 /* ParticipantListImport.swift in Sources */,
+				3CB3D68F1499D8717903BA8C /* ParticipantListImportView.swift in Sources */,
 				90E6311538A0A0C83A36DF05 /* PasswordChangeStep.swift in Sources */,
 				3AD318ADF6EC2DE64410E668 /* PendingPush.swift in Sources */,
 				F7418D68BAB0F19BE7AF349B /* PersistenceService.swift in Sources */,
@@ -1845,7 +1864,6 @@
 				6256F4403547544BA7786B21 /* ThumbnailImage.swift in Sources */,
 				045A65F1F5ED916FBE23E97C /* Tournament.swift in Sources */,
 				EC512DCF3F93119E2372E06D /* TournamentDetailView.swift in Sources */,
-				57779EF10DAB9A4DB166143C /* TournamentDocumentsSection.swift in Sources */,
 				829AC4C2A5A21DCF16FE7E7B /* TournamentFieldsSections.swift in Sources */,
 				631738EB7BA341502A666EBA /* TournamentInvitation.swift in Sources */,
 				E23055E7C30AA3B0DD3A6C53 /* TournamentInvitationImport.swift in Sources */,
@@ -1888,6 +1906,7 @@
 				7D3643B73FEB07991370B8F5 /* WidgetShared.swift in Sources */,
 				5AC2366F4D76FA4D96E8A750 /* WordDocTextExtractor.swift in Sources */,
 				E9F4058ED76C410C929F9A54 /* XLSXCellPatch.swift in Sources */,
+				CCF50A88F716165B15B0F9B7 /* XLSXTextExtractor.swift in Sources */,
 				055B8672F65704E69E0F9245 /* XMLText.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1943,6 +1962,7 @@
 				6EA5FC7F366EE513710423DC /* NextEventLookupTests.swift in Sources */,
 				AEE3791C1F23094AEFC7FC1E /* NoClientRoleGrantTests.swift in Sources */,
 				C0050417BF392CFFED890446 /* OutboxStoreTests.swift in Sources */,
+				38A2C7465474C687A8E043EA /* ParticipantListImportTests.swift in Sources */,
 				8C9FBE0E6142F0C9A3793561 /* PasswordChangeStepTests.swift in Sources */,
 				470F65E5F545A6A11A5105E7 /* PendingPushTests.swift in Sources */,
 				9D599F0BC6F7C80D529CA53D /* PersistenceServiceTests.swift in Sources */,
