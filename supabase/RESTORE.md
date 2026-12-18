@@ -1,19 +1,21 @@
 # Restoring a production backup
 
-The workflow **Supabase Maintenance** (`.github/workflows/supabase-maintenance.yml`)
-makes an encrypted backup every Monday (and on manual start), kept 30 days as a
-GitHub artifact `supabase-prod-<date>`:
+`scripts/backup-prod.sh` makes an encrypted backup every Monday at 05:17 on
+Franz's Mac (launchd, `scripts/install-backup-schedule.sh`; a sleeping Mac runs
+it on wake; log `~/Library/Logs/bsg-backup.log`, a failure shows a
+notification). Until 2026-12-18 the GitHub workflow "Supabase Maintenance" did
+this. It keeps the newest 8 in
+`~/Library/Application Support/BlindensportGraz/backups/` and copies each to the
+nuc (`~/bsg-backup/`, newest 8), which cannot read them:
 
 - `backup/roles.sql`, `backup/schema.sql`, `backup/data.sql`: the database
-  (roles, schema, data of `auth` and `public`).
+  (roles, schema, data of `auth` and `public`), via the logged-in Supabase CLI
+  and the linked project (no database password stored).
 - `backup/storage-setup.sql`: the Storage buckets and their access policies.
-- `backup/storage/<bucket>/…`: the files in Supabase Storage (tournament
-  documents, event photos, receipts, profile photos), once the S3 access key
-  secrets are set (see below). Without them the workflow warns and backs up
-  only the database.
+- `backup/storage/<bucket>/…`: every file in Supabase Storage (tournament
+  documents, event photos, receipts, profile photos), via the service key.
 
-Encrypted with [age](https://age-encryption.org) for the public key in the
-GitHub secret `AGE_RECIPIENT`. The private key is
+Encrypted with [age](https://age-encryption.org) for the key
 `~/.config/blindensport/supabase-backup-age.key` on Franz's Mac — keep a copy
 in the password manager: without it no backup can be read.
 
@@ -25,8 +27,9 @@ anonymous reads behave as in production).
 
 ```sh
 mkdir -p ~/restore && chmod 700 ~/restore && cd ~/restore
-gh run download --repo FKager/BlindensportGraz -n supabase-prod-2026-11-16 -D .
-age -d -i ~/.config/blindensport/supabase-backup-age.key supabase-prod-2026-11-16.tar.gz.age | tar xzf -
+f="$HOME/Library/Application Support/BlindensportGraz/backups/supabase-prod-2026-12-21.tar.gz.age"
+# (or from the nuc: scp nuc.a11y.it:bsg-backup/supabase-prod-2026-12-21.tar.gz.age .)
+age -d -i ~/.config/blindensport/supabase-backup-age.key "$f" | tar xzf -
 ```
 
 The plain files contain everything (SVNR, IBAN, …): delete them when done
@@ -91,18 +94,3 @@ done
 - No table without RLS: `select tablename from pg_tables t join pg_class c on c.relname = t.tablename and c.relnamespace = 'public'::regnamespace where schemaname = 'public' and not c.relrowsecurity` returns nothing.
 - Signed out, `GET /rest/v1/public_schedule` works and `GET /rest/v1/members` returns `[]`.
 - Then point the web UI (`cutover.sh <env> webui`) and the app at the new project.
-
-## Setting up the file backup (once)
-
-1. Supabase dashboard → blindensport-prod → Project Settings → Storage →
-   **S3 Access Keys** → New access key (description e.g. "GitHub backup").
-2. Store both values as GitHub secrets (the values are shown once):
-
-   ```sh
-   gh secret set SUPABASE_PROD_S3_ACCESS_KEY_ID
-   gh secret set SUPABASE_PROD_S3_SECRET_ACCESS_KEY
-   ```
-
-   (`gh secret set` asks for the value, so it doesn't end up in the shell history.)
-3. Start the workflow by hand once (`gh workflow run "Supabase Maintenance"`)
-   and check its log: one line per bucket with the number of files.
