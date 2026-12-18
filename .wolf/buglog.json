@@ -11409,6 +11409,25 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-18T18:30:00+01:00"
+    },
+    {
+      "id": "bug-677",
+      "timestamp": "2026-12-18T19:45:00+01:00",
+      "error_message": "advisors: Error response from daemon: page not found (scripts/test-local.sh db)",
+      "file": "supabase/scripts/advisors.sh",
+      "root_cause": "advisors.sh took the first supabase_db_* container (could be PersoenlichesBudget's); the first fix read project_id from config.toml, which has three project_id lines, so the container name contained newlines",
+      "fix": "container = supabase_db_<first project_id> (sed … | head -1), fail clearly when it isn't running; same in scripts/test-local.sh",
+      "tags": [
+        "supabase",
+        "docker",
+        "scripts",
+        "local-ci"
+      ],
+      "related_bugs": [
+        "bug-676"
+      ],
+      "occurrences": 1,
+      "last_seen": "2026-12-18T19:45:00+01:00"
     }
   ]
 }
