@@ -2083,6 +2083,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				LOCAL_PROFILE = "BSG Staging Local";
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = it.a11y.BlindensportGraz.staging;
 				SDKROOT = iphoneos;
@@ -2141,6 +2142,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				LOCAL_PROFILE = "BSG AppStore";
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = it.a11y.BlindensportGraz;
 				SDKROOT = iphoneos;
@@ -2170,6 +2172,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
+				LOCAL_PROFILE = "BSG Share AppStore";
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = it.a11y.BlindensportGraz.ShareExtension;
 				SDKROOT = iphoneos;
@@ -2216,6 +2219,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
+				LOCAL_PROFILE = "BSG Staging Widgets Local";
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = it.a11y.BlindensportGraz.staging.Widgets;
 				SDKROOT = iphoneos;
@@ -2242,6 +2246,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
+				LOCAL_PROFILE = "BSG Widgets AppStore";
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = it.a11y.BlindensportGraz.Widgets;
 				SDKROOT = iphoneos;
@@ -2397,6 +2402,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
+				LOCAL_PROFILE = "BSG Staging Share Local";
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = it.a11y.BlindensportGraz.staging.ShareExtension;
 				SDKROOT = iphoneos;

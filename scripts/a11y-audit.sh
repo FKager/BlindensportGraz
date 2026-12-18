@@ -15,7 +15,7 @@
 # Only the screens/pages the changed files show are checked:
 # scripts/a11y-audit-map.txt, picked by scripts/a11y-audit-select.py. Shared
 # UI or a file the map doesn't know runs everything; so do --ios, --web and
-# --force. GitHub CI always runs everything.
+# --force. scripts/test-local.sh runs everything (GitHub CI only by hand).
 #
 # "Changed" = differs from origin/main (commits, uncommitted and untracked
 # files). A passing state is remembered (.git/a11y-audit/), so the second

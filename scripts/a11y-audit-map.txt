@@ -8,7 +8,7 @@
 #   none                nothing on screen to check (logic, data, tooling)
 # The longest matching prefix decides. A changed file no line covers runs the
 # whole area and the script names it, so a new screen gets its line here.
-# GitHub CI always runs everything.
+# scripts/test-local.sh runs everything.
 
 # ------------------------------------------------------------ iOS app
 project.yml                                 all

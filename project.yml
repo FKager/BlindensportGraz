@@ -56,8 +56,8 @@ targets:
         SWIFT_APPROACHABLE_CONCURRENCY: YES
         GENERATE_INFOPLIST_FILE: YES
         # CFBundleShortVersionString / CFBundleVersion. Local + Debug builds use
-        # these as-is; the TestFlight workflow overrides them per run (marketing
-        # version from the git tag, build number from the CI run number).
+        # these as-is; scripts/release-testflight.sh overrides them (marketing
+        # version from the git tag, build number = highest in App Store Connect + 1).
         MARKETING_VERSION: "1.0"
         CURRENT_PROJECT_VERSION: "1"
         # App uses only standard HTTPS/TLS (URLSession, Supabase) — exempt from
@@ -102,11 +102,16 @@ targets:
           APP_URL_SCHEME: blindensportgraz-staging
           SUPABASE_URL: "https://xlllxpmkxmcolukmcmoi.supabase.co"
           SUPABASE_ANON_KEY: "sb_publishable_7qPsIG5f92h-IZINz_qQIg_bbMzMZrO"
+          # Profile names for scripts/deploy-iphone.sh and
+          # scripts/release-testflight.sh (manual signing on this Mac with the
+          # team's .p12 files; Xcode itself signs automatically).
+          LOCAL_PROFILE: "BSG Staging Local"
         Release:
           CODE_SIGN_ENTITLEMENTS: BlindensportGraz/BlindensportGrazRelease.entitlements
           APP_URL_SCHEME: blindensportgraz
           SUPABASE_URL: "https://dehtuoejbnunehevchtg.supabase.co"
           SUPABASE_ANON_KEY: "sb_publishable_94kVc4kr24j-M2f1vI9bCA_r9C1k8ky"
+          LOCAL_PROFILE: "BSG AppStore"
   BlindensportGrazWidgets:
     type: app-extension
     platform: iOS
@@ -141,9 +146,11 @@ targets:
           CODE_SIGN_ENTITLEMENTS: BlindensportGrazWidgets/BlindensportGrazWidgets.entitlements
           PRODUCT_BUNDLE_IDENTIFIER: it.a11y.BlindensportGraz.staging.Widgets
           APP_GROUP_ID: group.it.a11y.BlindensportGraz.staging
+          LOCAL_PROFILE: "BSG Staging Widgets Local"
         Release:
           CODE_SIGN_ENTITLEMENTS: BlindensportGrazWidgets/BlindensportGrazWidgets.entitlements
           APP_GROUP_ID: group.it.a11y.BlindensportGraz
+          LOCAL_PROFILE: "BSG Widgets AppStore"
   # Makes "Blindensport Graz" appear in iOS's system share sheet for a file —
   # see ShareViewController.swift's doc comment. Hands off to the main app
   # via ShareExtensionBridge + a custom URL scheme rather than doing any of
@@ -178,9 +185,11 @@ targets:
           CODE_SIGN_ENTITLEMENTS: BlindensportGrazShareExtension/BlindensportGrazShareExtension.entitlements
           PRODUCT_BUNDLE_IDENTIFIER: it.a11y.BlindensportGraz.staging.ShareExtension
           APP_GROUP_ID: group.it.a11y.BlindensportGraz.staging
+          LOCAL_PROFILE: "BSG Staging Share Local"
         Release:
           CODE_SIGN_ENTITLEMENTS: BlindensportGrazShareExtension/BlindensportGrazShareExtension.entitlements
           APP_GROUP_ID: group.it.a11y.BlindensportGraz
+          LOCAL_PROFILE: "BSG Share AppStore"
   # Accessibility audit (XCUITest performAccessibilityAudit) of the app's
   # screens; launches the app with -ui-testing (see App/UITestMode.swift).
   BlindensportGrazUITests:

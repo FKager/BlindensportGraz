@@ -1,0 +1,45 @@
+name: iOS Tests
+
+# Only by hand (Actions → Run workflow, or gh workflow run "iOS Tests"):
+# since 2026-12-18 the app is tested, released and installed on the Mac
+# (scripts/test-local.sh, scripts/release-testflight.sh,
+# scripts/deploy-iphone.sh). Unit tests only, unsigned: macOS minutes count
+# ten times and Apple's accessibility audit times out on hosted runners.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  XCODE_VERSION: "27.2"
+
+jobs:
+  test:
+    name: Unit tests (unsigned, simulator)
+    runs-on: xcode-27
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Select Xcode
+        run: |
+          set -euo pipefail
+          sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
+          xcodebuild -version
+
+      - name: Generate the project
+        run: |
+          brew list xcodegen &>/dev/null || brew install xcodegen
+          xcodegen generate
+
+      - name: Unit tests
+        run: |
+          set -euo pipefail
+          DEVICE_ID=$(xcrun simctl list devices available -j \
+            | jq -r '[.devices | to_entries[] | select(.key | test("iOS")) | .value[] | select(.name | startswith("iPhone"))][0].udid')
+          TEST_RUNNER_TZ=Europe/Vienna xcodebuild test \
+            -project BlindensportGraz.xcodeproj -scheme BlindensportGraz \
+            -destination "id=$DEVICE_ID" -testLanguage de -testRegion AT \
+            -only-testing:BlindensportGrazTests \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO

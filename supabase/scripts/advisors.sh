@@ -13,7 +13,10 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 curl -sSfL "https://raw.githubusercontent.com/supabase/splinter/$SPLINTER_SHA/splinter.sql" -o "$work/splinter.sql"
 
-db=$(docker ps --format '{{.Names}}' | grep -m1 '^supabase_db_')
+# This project's container: other projects' local stacks may run beside it.
+project=$(sed -n 's/^project_id *= *"\(.*\)"/\1/p' supabase/config.toml | head -1)
+db="supabase_db_$project"
+docker ps --format '{{.Names}}' | grep -qx "$db" || { echo "$db is not running (supabase start)" >&2; exit 1; }
 docker cp "$work/splinter.sql" "$db:/tmp/splinter.sql" >/dev/null
 docker exec "$db" psql -U postgres -d postgres -At -F '|' -v ON_ERROR_STOP=1 \
   -c "begin read only;" -f /tmp/splinter.sql -c "rollback;" > "$work/findings.txt"
