@@ -2,11 +2,11 @@ import Foundation
 import SwiftData
 import UniformTypeIdentifiers
 
-/// One document of a tournament ("Dokumente": invitation, schedule,
-/// results …) — PDF, Word, Excel, text or image. A tournament has any number
-/// of them; they're uploaded in the tournament's detail screen (or kept from
-/// "Turnier aus Einladung erstellen") and all bundled into its
-/// Sammelabrechnung ZIP/print job. Every approved account reads them;
+/// One document of a tournament or event ("Dokumente": invitation, schedule,
+/// results, Teilnehmerliste …) — PDF, Word, Excel, text or image. An event
+/// has any number of them; they're uploaded in its detail screen (or kept
+/// from a shared invitation or Teilnehmerliste), and a tournament's are all
+/// bundled into its Sammelabrechnung ZIP/print job. Every approved account reads them;
 /// events.manage adds and deletes (`TournamentInvitationService`). Immutable
 /// once uploaded. The name stays "invitation" (table `tournament_invitations`,
 /// bucket `tournament-invitations`) from when a tournament had only one.
@@ -18,7 +18,13 @@ final class TournamentInvitation {
     var contentType: String = ""
     var uploadedBy: String = ""
     var uploadedAt: Date = Date.now
+    /// The event the document belongs to (any kind). Documents saved before
+    /// events had documents only set `tournament`; read `owner`.
+    var event: SportEvent?
     var tournament: Tournament?
+
+    /// The event the document belongs to, also for older local copies.
+    var owner: SportEvent? { event ?? tournament }
 
     init(id: UUID = UUID(),
          fileData: Data,
@@ -26,14 +32,15 @@ final class TournamentInvitation {
          contentType: String,
          uploadedBy: String = "",
          uploadedAt: Date = .now,
-         tournament: Tournament? = nil) {
+         event: SportEvent? = nil) {
         self.id = id
         self.fileData = fileData
         self.fileName = fileName
         self.contentType = contentType
         self.uploadedBy = uploadedBy
         self.uploadedAt = uploadedAt
-        self.tournament = tournament
+        self.event = event
+        self.tournament = event as? Tournament
     }
 
     /// File extension (lowercased, without dot), from the name; "pdf" if none.

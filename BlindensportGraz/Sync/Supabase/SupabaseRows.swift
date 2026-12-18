@@ -717,7 +717,7 @@ extension ExpenseReceiptDBRow {
 
 extension TournamentInvitationDBRow {
     init(_ invitation: TournamentInvitation) {
-        self.init(id: invitation.id, tournamentID: invitation.tournament?.id,
+        self.init(id: invitation.id, tournamentID: invitation.owner?.id,
                   storagePath: Self.path(for: invitation), fileName: invitation.fileName,
                   contentType: invitation.contentType, uploadedBy: invitation.uploadedBy,
                   uploadedAt: invitation.uploadedAt)

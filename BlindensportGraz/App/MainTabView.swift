@@ -132,7 +132,7 @@ struct MainTabView: View {
         .alert("Kein Zugriff", isPresented: $showSharedInvitationPermissionAlert) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Nur Admins und Trainer:innen können auf diese Weise eine Veranstaltung aus einer Einladung erstellen.")
+            Text("Nur Admins und Trainer:innen können auf diese Weise eine Einladung oder Teilnehmerliste einlesen.")
         }
     }
 

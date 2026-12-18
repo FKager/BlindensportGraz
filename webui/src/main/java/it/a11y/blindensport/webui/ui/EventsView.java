@@ -137,6 +137,18 @@ public class EventsView extends AdminView {
         grid.setItems(shown);
     }
 
+    /** Tournaments and, since the app keeps shared invitations and Teilnehmerlisten there, events. */
+    private Button documentsButton(ClubEvent e) {
+        int count = documentCounts.getOrDefault(e.id(), 0);
+        Button documents = GermanUi.label(new Button(count == 0 ? "Dokumente" : "Dokumente (" + count + ")",
+                c -> new TournamentDocumentsDialog(e, sessions, this::documents, this,
+                        this::refreshDocumentCounts).open()),
+                "Dokumente für " + e.title() + (count == 0 ? ", keine vorhanden"
+                        : count == 1 ? ", 1 vorhanden" : ", " + count + " vorhanden"));
+        documents.addThemeVariants(ButtonVariant.LUMO_SMALL);
+        return documents;
+    }
+
     private HorizontalLayout actions(ClubEvent e) {
         Button edit = GermanUi.label(new Button("Bearbeiten", c -> openEvent(e.kind(), e)), e.title() + " bearbeiten");
         Button delete = GermanUi.label(new Button("Löschen", c -> confirmDelete(e)), e.title() + " löschen");
@@ -149,14 +161,7 @@ public class EventsView extends AdminView {
             attendance.addThemeVariants(ButtonVariant.LUMO_SMALL);
             row.add(attendance);
             if ("tournament".equals(e.kind())) {
-                int count = documentCounts.getOrDefault(e.id(), 0);
-                Button documents = GermanUi.label(new Button(count == 0 ? "Dokumente" : "Dokumente (" + count + ")",
-                        c -> new TournamentDocumentsDialog(e, sessions, this::documents, this,
-                                this::refreshDocumentCounts).open()),
-                        "Dokumente für " + e.title() + (count == 0 ? ", keine vorhanden"
-                                : count == 1 ? ", 1 vorhanden" : ", " + count + " vorhanden"));
-                documents.addThemeVariants(ButtonVariant.LUMO_SMALL);
-                row.add(documents);
+                row.add(documentsButton(e));
             }
             if (can(Permission.CLUB_MANAGE)) {
                 Button invoicing = GermanUi.label(new Button("Abrechnung", c -> openInvoicing(e)),
@@ -164,6 +169,8 @@ public class EventsView extends AdminView {
                 invoicing.addThemeVariants(ButtonVariant.LUMO_SMALL);
                 row.add(invoicing);
             }
+        } else {
+            row.add(documentsButton(e));
         }
         row.add(delete);
         return row;

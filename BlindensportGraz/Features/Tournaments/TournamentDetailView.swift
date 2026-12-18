@@ -101,7 +101,7 @@ struct TournamentDetailView: View {
             StackedField(label: "Notizen", text: $tournament.notes, axis: .vertical)
                 .lineLimit(3...6)
         }
-        TournamentDocumentsSection(tournament: tournament, currentUser: currentUser)
+        EventDocumentsSection(event: tournament, currentUser: currentUser)
     }
 
     // Default (non-editing) presentation: every empty field is dropped, so
@@ -165,7 +165,7 @@ struct TournamentDetailView: View {
                 Text(tournament.notes)
             }
         }
-        TournamentDocumentsSection(tournament: tournament, currentUser: currentUser)
+        EventDocumentsSection(event: tournament, currentUser: currentUser)
     }
 
 var body: some View {
