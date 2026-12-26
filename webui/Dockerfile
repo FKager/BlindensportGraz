@@ -13,7 +13,7 @@
 # ================================
 # Pinned by digest so a rebuild uses the same base; Dependabot proposes
 # updates (.github/dependabot.yml).
-FROM maven:3.9-eclipse-temurin-26@sha256:b2c1ad85954592f9928e84327c65201f308ad9b5d8ed7d5b823717c97bf23fbb AS build
+FROM maven:3.10.0-eclipse-temurin-27@sha256:a83dca2f65c72ace081f55a63231adbd6d88741caa4fdc68f7d5c9e450d1070c AS build
 WORKDIR /build
 
 # Dependencies first, cached separately from source changes.
@@ -28,7 +28,7 @@ RUN mvn -B -q package -DskipTests
 # ================================
 # Run image
 # ================================
-FROM eclipse-temurin:25-jre@sha256:4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa
+FROM eclipse-temurin:25-jre@sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a
 
 RUN useradd --user-group --create-home --system --home-dir /app webui
 WORKDIR /app
